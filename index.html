@@ -1,51 +1,201 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - Le Dé Rouge</title>
-     <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Dé Rouge — Ludothèque associative</title>
+  <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
 <body>
-    <header>
-        <a href="index.html">Logo Le Dé Rouge</a>
 
-        <nav aria-label="Menu de navigation">
-            <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="jeux.html">Jeux</a></li>
-                <li><a href="lanterne.html">Lanterne</a></li>
-                <li><a href="archipel.html">Archipel</a></li>
-                <li><a href="la-ludothèque.html">La Ludothèque</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="mentions-legales.html">Mentions légales</a></li>
-            </ul>
-        </nav>
-    </header>
+ <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" id="brand-accueil" href="index.html#top">
+      <img
+        class="icon icon-logo"
+        src="Icones/icône_logo-hexagone.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <span>Le Dé Rouge</span>
+    </a>
 
-    <main id="contenu">
-        <p>Ludothèque associative</p>
+    <div class="menu-wrapper" id="menu-wrapper">
+      <button
+        class="menu-btn"
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-principale"
+        aria-label="Ouvrir le menu"
+      >
+        <img
+          class="icon icon-menu"
+          src="Icones/icône_menu.svg"
+          alt=""
+          aria-hidden="true"
+        />
+      </button>
+
+      <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
+        <ul class="nav-list" id="liste-nav-principale">
+          <li><a id="nav-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+          <li><a id="nav-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
+          <li><a id="nav-soiree" href="index.html#soiree-jeux">Soirée jeux</a></li>
+          <li><a id="nav-contact" href="#footer-contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav-principale");
+    if (!btn || !nav) return;
+
+    btn.addEventListener("click", () => {
+      const willOpen = nav.hasAttribute("hidden");
+      if (willOpen) {
+        nav.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        btn.setAttribute("aria-label", "Fermer le menu");
+      } else {
+        nav.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Ouvrir le menu");
+      }
+    });
+  });
+</script>
+
+  <main id="contenu-principal">
+    <!-- Accroche -->
+    <section class="hero">
+      <div class="container">
+        <p class="badge">Ludothèque associative</p>
         <h1>Plus de 800 jeux. Une seule règle : jouer ensemble.</h1>
-        <p>Empruntez des jeux comme on emprunte des livres, venez jouer sur place ou rejoignez nos soirées du vendredi. Les ludothécaires vous expliquent les règles.</p>
-       <img src="medias/accroche.webp" alt="Photo d'une partie de jeu de société" width="600" height="400">
-    <h2>Les coups de cœur du moment</h2>
-    <p>Choisis par l’équipe, disponibles à l’emprunt. Le prêt dure trois semaines.</p>
-<h3>Lanterne</h3>  
-<p>Coopératif</p>
-<p>2 à 5 joueurs · dès 8 ans</p>
-<p>45 min</p>
-<img src="medias/item-1-lanterne.jpg" alt="Lanterne">  
+        <p class="hero-text">
+          Empruntez des jeux comme on emprunte des livres, venez jouer sur place ou rejoignez nos soirées du vendredi. Les ludothécaires vous expliquent les règles.
+        </p>
+        <a class="btn btn-primary" href="#coups-de-coeur">Parcourir les jeux →</a>
+        <figure class="hero-figure">
+          <img src="assets/medias/accroche.webp" alt="Joueurs réunis autour d'une table de jeux de société" width="500" height="300"/>
+        </figure>
+      </div>
+    </section>
 
-<h3>Les Petits Bâtisseurs</h3>
-<p>Famille</p>
-<p>2 à 5 joueurs · dès 6 ans</p>
-<p>30 min</p>
+    
+    <section id="coups-de-coeur" class="panel-peach">
+      <div class="container">
+        <h2>Les coups de cœur du moment</h2>
+        <p class="section-intro">
+          Choisis par l’équipe, disponibles à l’emprunt. Le prêt dure trois semaines.
+        </p>
 
-<h3>Lanterne</h3>  
-<p>Coopératif</p>
-<p>2 à 5 joueurs · dès 8 ans</p>
-<p>45 min</p>
+        <ul class="cards-list">
+          <li class="game-card">
+              <img src="assets/medias/item-1-lanterne.webp" alt="Partie du jeu Lanterne sur la table" width="300" height="200" />
+              <p><span class="tag">Coopératif</span></p>
+              <h3>Lanterne</h3>
+              <p>2 à 5 joueurs · dès 8 ans</p>
+              <p>45 min</p>
+            </a>
+          </li>
 
-</main>
+          <li class="game-card">
+              <img src="assets/medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" width="300" height="200" />
+              <p><span class="tag">Famille</span></p>
+              <h3>Les Petits Bâtisseurs</h3>
+              <p>2 à 4 joueurs · dès 6 ans</p>
+              <p>30 min</p>
+            </a>
+          </li>
+
+          <li class="game-card">       
+              <img src="assets/medias/item-4-archipel.webp" alt="Plateau du jeu Archipel" width="300" height="200" />
+              <p><span class="tag">Stratégie</span></p>
+              <h3>Archipel</h3>
+              <p>2 à 4 joueurs · dès 12 ans</p>
+              <p>1 h 30</p>
+            </a>
+          </li>
+        </ul>
+
+        <a class="btn btn-outline" href="#catalogue">Tous les jeux sélectionnés →</a>
+      </div>
+    </section>
+
+    <section id="comment-ca-marche" class="section">
+      <div class="container">
+        <h2>Emprunter, comment ça marche ?</h2>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <h3>Vous adhérez</h3>
+            <p>20 € par an et par famille, quel que soit le nombre de jeux empruntés.</p>
+          </li>
+          <li class="step-item">
+            <h3>Vous choisissez</h3>
+            <p>Trois jeux à la fois, pour trois semaines. On vous explique les règles avant de partir.</p>
+          </li>
+          <li class="step-item">
+            <h3>Vous rapportez</h3>
+            <p>On vérifie ensemble qu’il ne manque aucune pièce. Ça arrive ; ce n’est pas grave.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="quote-banner" aria-label="Témoignage d'adhérents">
+      <div class="container">
+        <blockquote>
+          <p>« On venait pour emprunter un jeu. Maintenant, on ne rate plus une soirée du vendredi. »</p>
+          <footer>
+            <cite>Mehdi et Clara, adhérents depuis 2024</cite>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="soiree-jeux" class="section">
+      <div class="container">
+        <h2>Soirée jeux : tous les vendredis</h2>
+        <p>
+          De 19 h à 22 h, la ludothèque ouvre ses tables à tous, adhérents ou non. Entrée libre ; on apporte un gâteau si on veut.
+        </p>
+        <a class="btn btn-primary" href="#footer-contact">Réserver une table →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-contact" class="site-footer">
+    <div class="container">
+      <p class="footer-brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <strong>Le Dé Rouge</strong>
+      </p>
+      <p class="footer-role">Ludothèque associative</p>
+      <address class="footer-address">
+        7 place des Halles, 25400 Audincourt<br />
+        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+      </address>
+      <ul class="footer-contact-list">
+        <li><a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></li>
+        <li><a href="tel:+33353010033">03 53 01 00 33</a></li>
+      </ul>
+      <hr class="footer-sep" />
+      <ul class="footer-links">
+        <li><a href="#coups-de-coeur">Les jeux</a></li>
+        <li><a href="#comment-ca-marche">La ludothèque</a></li>
+        <li><a href="#footer-contact">Contact</a></li>
+        <li><a href="#mentions-legales">Mentions légales</a></li>
+      </ul>
+      <p id="mentions-legales" class="footer-legal">
+        © 2027 Le Dé Rouge — association loi 1901
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
