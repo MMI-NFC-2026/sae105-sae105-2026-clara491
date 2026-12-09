@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erreur 404 — Le Dé Rouge</title>
+  <link rel="stylesheet" href="src/css/ludique.css" />
+</head>
+<body id="top-404">
+  <a class="skip-link" href="#page-404">Aller au contenu principal</a>
+
+  <header class="site-header" id="site-header-404">
+    <div class="container header-inner">
+      <a class="brand" id="brand-404" href="index.html#top">
+        <img class="icon icon-logo" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <span>Le Dé Rouge</span>
+      </a>
+
+      <div class="menu-wrapper" id="menu-wrapper-404">
+        <button
+          class="menu-btn"
+          id="menu-toggle-404"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principale-404"
+          aria-label="Ouvrir le menu"
+        >
+          <img class="icon icon-menu" src="Icones/icône_menu.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <nav class="site-nav" id="nav-principale-404" aria-label="Navigation principale" hidden>
+          <ul class="nav-list" id="liste-nav-404">
+            <li><a id="nav-404-accueil" href="index.html#top">Accueil</a></li>
+            <li><a id="nav-404-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+            <li><a id="nav-404-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+            <li><a id="nav-404-contact" href="contact.html#page-contact">Contact</a></li>
+            <li><a id="nav-404-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="page-404">
+    <div class="container">
+      <p class="error-code" id="code-404">ERROR 404</p>
+      <h1 id="titre-404">Oups, sortie de plateau !</h1>
+      <p class="lead" id="texte-404-1">
+        On dirait que ton pion s’est égaré hors des cases… La page que tu cherches est introuvable.
+      </p>
+      <p class="lead" id="texte-404-2">
+        Vous pouvez retourner à la page d’accueil si vous le souhaitez.
+      </p>
+
+      <form class="search-box" id="recherche-404" action="jeux.html#catalogue-jeux" method="get" role="search">
+        <label for="champ-recherche-404" class="visually-hidden">Rechercher un jeu</label>
+        <div class="search-input-wrap">
+          <img class="icon icon-inline" src="Icones/icône_recherche.svg" alt="" aria-hidden="true" />
+          <input id="champ-recherche-404" name="q" type="search" placeholder="rechercher…" />
+        </div>
+      </form>
+
+      <a class="btn btn-primary" id="cta-retour-accueil" href="index.html#top">
+        Retourner sur l’accueil
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer-404">
+    <div class="container">
+      <p class="footer-brand">
+        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <strong>Le Dé Rouge</strong>
+      </p>
+      <p class="footer-role">Ludothèque associative</p>
+      <address class="footer-address">
+        7 place des Halles, 25400 Audincourt<br />
+        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+      </address>
+      <ul class="footer-contact-list">
+        <li>
+          <a href="mailto:bonjour@lederouge.fr">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <span>bonjour@lederouge.fr</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+33353010033">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <span>03 53 01 00 33</span>
+          </a>
+        </li>
+      </ul>
+      <hr class="footer-sep" />
+      <ul class="footer-links">
+        <li><a href="jeux.html#catalogue-jeux">Les jeux</a></li>
+        <li><a href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+        <li><a href="contact.html#page-contact">Contact</a></li>
+        <li><a href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+      </ul>
+      <p class="footer-legal" id="mentions-404">© 2027 Le Dé Rouge — association loi 1901</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("menu-toggle-404");
+      const nav = document.getElementById("nav-principale-404");
+      if (!btn || !nav) return;
+      btn.addEventListener("click", () => {
+        const willOpen = nav.hasAttribute("hidden");
+        nav.toggleAttribute("hidden", !willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+        btn.setAttribute("aria-label", willOpen ? "Fermer le menu" : "Ouvrir le menu");
+      });
+    });
+  </script>
+</body>
+</html>

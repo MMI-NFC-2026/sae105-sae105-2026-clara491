@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanterne — Le Dé Rouge</title>
+  <link rel="stylesheet" href="src/css/ludique.css" />
+</head>
+<body id="top-fiche">
+  <a class="skip-link" href="#fiche-lanterne">Aller au contenu principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brand-fiche" href="index.html#top">
+        <img
+          class="icon icon-logo"
+          src="Icones/icône_logo-hexagone.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <span>Le Dé Rouge</span>
+      </a>
+
+      <div class="menu-wrapper" id="menu-wrapper">
+        <button
+          class="menu-btn"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principale"
+          aria-label="Ouvrir le menu"
+        >
+          <img
+            class="icon icon-menu"
+            src="Icones/icône_menu.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+
+        <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
+          <ul class="nav-list" id="liste-nav-principale">
+            <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
+            <li><a id="nav-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+            <li><a id="nav-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
+            <li><a id="nav-soiree" href="index.html#soiree-jeux">Soirée jeux</a></li>
+            <li><a id="nav-contact" href="#footer-contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="fiche-lanterne">
+    <div class="container">
+      <nav class="breadcrumb" id="fil-ariane-fiche" aria-label="Fil d'Ariane">
+        <a id="ariane-accueil" href="index.html#top">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a id="ariane-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+        <span aria-hidden="true">/</span>
+        <span id="ariane-courant" aria-current="page">Lanterne</span>
+      </nav>
+
+      <section class="fiche-header" id="en-tete-jeu" aria-labelledby="titre-lanterne">
+        <span class="tag" id="type-lanterne">Coopératif</span>
+        <h1 id="titre-lanterne">Lanterne</h1>
+        <p class="lead" id="resume-lanterne">
+          Une nuit de tempête, un phare éteint : ensemble, vous devez rallumer la lanterne avant que les bateaux ne s’échouent. On gagne ou on perd tous ensemble.
+        </p>
+
+        <figure class="fiche-hero-figure" id="figure-lanterne">
+          <img
+            id="img-lanterne-principale"
+            src="medias/item-1-lanterne.webp"
+            alt="Une partie de Lanterne autour de la table"
+          />
+          <figcaption id="legende-lanterne">
+            Une partie de Lanterne : autour de la table, personne ne joue contre personne.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="meta-panel" id="infos-jeu" aria-label="Caractéristiques du jeu">
+        <dl class="meta-list" id="liste-caracteristiques">
+          <div class="meta-item" id="meta-joueurs">
+            <dt>Joueurs</dt>
+            <dd>2 à 5</dd>
+          </div>
+          <div class="meta-item" id="meta-age">
+            <dt>Âge</dt>
+            <dd>dès 8 ans</dd>
+          </div>
+          <div class="meta-item" id="meta-duree">
+            <dt>Durée</dt>
+            <dd>45 minutes</dd>
+          </div>
+          <div class="meta-item" id="meta-type">
+            <dt>Type</dt>
+            <dd>coopératif</dd>
+          </div>
+          <div class="meta-item" id="meta-disponibilite">
+            <dt>Disponibilité</dt>
+            <dd>2 exemplaires, 1 disponible</dd>
+          </div>
+        </dl>
+
+        <a class="btn btn-primary btn-full" id="cta-reserver-lanterne" href="#footer-contact">
+          <span>Réserver ce jeu</span>
+          <img
+            class="icon icon-arrow icon-invert"
+            src="Icones/icône_fleche.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </a>
+      </section>
+
+      <section class="section-compact" id="pourquoi-on-laime" aria-labelledby="titre-pourquoi-on-laime">
+        <h2 id="titre-pourquoi-on-laime">Pourquoi on l’aime</h2>
+        <ul class="check-list" id="liste-atouts-lanterne">
+          <li>
+            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <span>Personne ne reste sur le côté : chacun a un rôle</span>
+          </li>
+          <li>
+            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <span>Les règles s’expliquent en cinq minutes</span>
+          </li>
+          <li>
+            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <span>Trois niveaux de difficulté, pour rejouer longtemps</span>
+          </li>
+          <li>
+            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <span>Idéal pour jouer avec des enfants sans les laisser gagner</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section-compact" id="conseil-ludothecaire" aria-labelledby="titre-conseil">
+        <h2 id="titre-conseil">Le conseil de la ludothécaire</h2>
+        <p id="texte-conseil">
+          Commencez au niveau « brise légère » : la tempête arrive bien assez vite.
+        </p>
+      </section>
+
+      <section class="section-compact" id="en-images" aria-labelledby="titre-en-images">
+        <h2 id="titre-en-images">En images</h2>
+        <div class="gallery-grid" id="galerie-lanterne">
+          <img
+            id="img-galerie-1"
+            src="medias/fiche-1-galerie-1.webp"
+            alt="Joueurs échangeant pendant une partie de Lanterne"
+          />
+          <img
+            id="img-galerie-2"
+            src="medias/fiche-1-galerie-2 (1).webp"
+            alt="Détail des dés et pions colorés du jeu"
+          />
+        </div>
+      </section>
+
+      <section class="section-compact" id="autre-jeu" aria-labelledby="titre-autre-jeu">
+        <h2 id="titre-autre-jeu">Un autre jeu ?</h2>
+        <article class="game-card" id="carte-autre-jeu-archipel">
+          <a class="game-card-link" id="lien-autre-jeu-archipel" href="jeux.html#carte-catalogue-archipel">
+            <img
+              class="card-cover"
+              id="img-autre-jeu-archipel"
+              src="medias/item-4-archipel.webp"
+              alt="Plateau du jeu Archipel"
+            />
+            <span class="tag">Stratégie</span>
+            <h3>Archipel</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>2 à 4 joueurs · dès 12 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>1 h 30</span>
+            </p>
+          </a>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer-contact">
+    <div class="container">
+      <p class="footer-brand" id="footer-brand">
+        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <strong>Le Dé Rouge</strong>
+      </p>
+      <p class="footer-role" id="footer-role">Ludothèque associative</p>
+      <address class="footer-address" id="footer-adresse">
+        7 place des Halles, 25400 Audincourt<br />
+        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+      </address>
+      <ul class="footer-contact-list" id="footer-contacts">
+        <li>
+          <a id="lien-email" href="mailto:bonjour@lederouge.fr">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <span>bonjour@lederouge.fr</span>
+          </a>
+        </li>
+        <li>
+          <a id="lien-telephone" href="tel:+33353010033">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <span>03 53 01 00 33</span>
+          </a>
+        </li>
+      </ul>
+      <hr class="footer-sep" />
+      <ul class="footer-links" id="footer-liens">
+        <li><a id="footer-lien-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+        <li><a id="footer-lien-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
+        <li><a id="footer-lien-contact" href="#footer-contact">Contact</a></li>
+        <li><a id="footer-lien-mentions" href="#mentions-legales">Mentions légales</a></li>
+      </ul>
+      <p class="footer-legal" id="mentions-legales">
+        © 2027 Le Dé Rouge — association loi 1901
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("menu-toggle");
+      const nav = document.getElementById("nav-principale");
+      if (!btn || !nav) return;
+
+      btn.addEventListener("click", () => {
+        const willOpen = nav.hasAttribute("hidden");
+        if (willOpen) {
+          nav.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.setAttribute("aria-label", "Fermer le menu");
+        } else {
+          nav.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          btn.setAttribute("aria-label", "Ouvrir le menu");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

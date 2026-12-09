@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentions légales — Le Dé Rouge</title>
+  <link rel="stylesheet" href="src/css/ludique.css" />
+</head>
+<body id="top-mentions">
+  <a class="skip-link" href="#page-mentions">Aller au contenu principal</a>
+
+  <header class="site-header" id="site-header-mentions">
+    <div class="container header-inner">
+      <a class="brand" id="brand-mentions" href="index.html#top">
+        <img class="icon icon-logo" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <span>Le Dé Rouge</span>
+      </a>
+
+      <div class="menu-wrapper" id="menu-wrapper-mentions">
+        <button
+          class="menu-btn"
+          id="menu-toggle-mentions"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principale-mentions"
+          aria-label="Ouvrir le menu"
+        >
+          <img class="icon icon-menu" src="Icones/icône_menu.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <nav class="site-nav" id="nav-principale-mentions" aria-label="Navigation principale" hidden>
+          <ul class="nav-list" id="liste-nav-mentions">
+            <li><a id="nav-mentions-accueil" href="index.html#top">Accueil</a></li>
+            <li><a id="nav-mentions-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+            <li><a id="nav-mentions-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+            <li><a id="nav-mentions-contact" href="contact.html#page-contact">Contact</a></li>
+            <li><a id="nav-mentions-courant" href="mentions-legales.html#page-mentions" aria-current="page">Mentions légales</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="page-mentions">
+    <div class="container">
+      <nav class="breadcrumb" id="fil-ariane-mentions" aria-label="Fil d'Ariane">
+        <a id="ariane-mentions-accueil" href="index.html#top">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <span id="ariane-mentions-courant" aria-current="page">Mentions légales</span>
+      </nav>
+
+      <h1 id="titre-mentions">Mentions légales</h1>
+
+      <section class="section-compact" id="editeur-du-site" aria-labelledby="titre-editeur">
+        <h2 id="titre-editeur">Éditeur du site</h2>
+        <p id="texte-editeur">
+          Association Le Dé Rouge, loi 1901, 7 place des Halles, 25400 Audincourt. Directrice de la publication : Hélène Vuillemin.
+        </p>
+      </section>
+
+      <section class="section-compact" id="hebergement-site" aria-labelledby="titre-hebergement">
+        <h2 id="titre-hebergement">Hébergement</h2>
+        <p id="texte-hebergement">
+          [À compléter : l’hébergeur réel de votre site, son adresse.]
+        </p>
+      </section>
+
+      <section class="section-compact" id="donnees-personnelles" aria-labelledby="titre-donnees">
+        <h2 id="titre-donnees">Données personnelles</h2>
+        <p id="texte-donnees">
+          Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a>.
+        </p>
+      </section>
+
+      <section class="section-compact" id="credits-site" aria-labelledby="titre-credits">
+        <h2 id="titre-credits">Crédits</h2>
+        <p id="texte-credits">
+          Site réalisé par [prénom et nom], étudiant·e en BUT MMI, dans le cadre d’une SAE — client fictif. Photographies : [auteurs, Unsplash]. Vidéo : [auteur, Pexels]. Polices : [noms et licence]. Icônes : [à compléter selon crédits / Icones].
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer-mentions">
+    <div class="container">
+      <p class="footer-brand">
+        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <strong>Le Dé Rouge</strong>
+      </p>
+      <p class="footer-role">Ludothèque associative</p>
+      <address class="footer-address">
+        7 place des Halles, 25400 Audincourt<br />
+        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+      </address>
+      <ul class="footer-contact-list">
+        <li>
+          <a href="mailto:bonjour@lederouge.fr">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <span>bonjour@lederouge.fr</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+33353010033">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <span>03 53 01 00 33</span>
+          </a>
+        </li>
+      </ul>
+      <hr class="footer-sep" />
+      <ul class="footer-links">
+        <li><a href="jeux.html#catalogue-jeux">Les jeux</a></li>
+        <li><a href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+        <li><a href="contact.html#page-contact">Contact</a></li>
+        <li><a href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+      </ul>
+      <p class="footer-legal" id="mentions-legales-copyright">© 2027 Le Dé Rouge — association loi 1901</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("menu-toggle-mentions");
+      const nav = document.getElementById("nav-principale-mentions");
+      if (!btn || !nav) return;
+      btn.addEventListener("click", () => {
+        const willOpen = nav.hasAttribute("hidden");
+        nav.toggleAttribute("hidden", !willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+        btn.setAttribute("aria-label", willOpen ? "Fermer le menu" : "Ouvrir le menu");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les jeux — Le Dé Rouge</title>
+  <link rel="stylesheet" href="src/css/ludique.css" />
+</head>
+<body id="top-catalogue">
+  <a class="skip-link" href="#catalogue-jeux">Aller au contenu principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brand-catalogue" href="index.html#top">
+        <img
+          class="icon icon-logo"
+          src="Icones/icône_logo-hexagone.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <span>Le Dé Rouge</span>
+      </a>
+
+      <div class="menu-wrapper" id="menu-wrapper">
+        <button
+          class="menu-btn"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principale"
+          aria-label="Ouvrir le menu"
+        >
+          <img
+            class="icon icon-menu"
+            src="Icones/icône_menu.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+
+        <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
+          <ul class="nav-list" id="liste-nav-principale">
+            <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
+            <li><a id="nav-jeux" href="jeux.html#catalogue-jeux" aria-current="page">Les jeux</a></li>
+            <li><a id="nav-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
+            <li><a id="nav-soiree" href="index.html#soiree-jeux">Soirée jeux</a></li>
+            <li><a id="nav-contact" href="#footer-contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="catalogue-jeux">
+    <div class="container">
+      <nav class="breadcrumb" id="fil-ariane-catalogue" aria-label="Fil d'Ariane">
+        <a id="ariane-accueil" href="index.html#top">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <span id="ariane-catalogue" aria-current="page">Les jeux</span>
+      </nav>
+
+      <h1 id="titre-catalogue">Les jeux</h1>
+      <p class="lead" id="intro-catalogue">
+        Plus de 800 jeux à emprunter : en voici une sélection. Le catalogue complet se consulte sur place.
+      </p>
+
+      <section class="filter-panel" id="filtrer-jeux" aria-labelledby="titre-filtrer">
+        <h2 class="filter-title" id="titre-filtrer">Filtrer les jeux</h2>
+        <form id="formulaire-filtre" action="#liste-jeux" method="get">
+          <div class="field-group" id="groupe-filtre-type">
+            <label for="filtre-type">Type *</label>
+            <input id="filtre-type" name="type" type="text" placeholder="Ex. Coopératif, Famille" />
+          </div>
+
+          <div class="field-group" id="groupe-filtre-joueurs">
+            <label for="filtre-joueurs">Joueurs *</label>
+            <input id="filtre-joueurs" name="joueurs" type="text" placeholder="Ex. 2 à 5" />
+          </div>
+
+          <button class="btn btn-primary" id="btn-filtrer" type="submit">Filtrer</button>
+        </form>
+      </section>
+
+      <p class="results-count" id="compteur-jeux">6 jeux sélectionnés</p>
+
+      <ul class="cards-list" id="liste-jeux">
+        <li class="game-card" id="carte-catalogue-lanterne">
+          <a class="game-card-link" id="lien-catalogue-lanterne" href="fiche-lanterne.html#fiche-lanterne">
+            <img class="card-cover" src="medias/item-1-lanterne.webp" alt="Partie du jeu Lanterne autour de la table" />
+            <span class="tag">Coopératif</span>
+            <h3>Lanterne</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>2 à 5 joueurs · dès 8 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>45 min</span>
+            </p>
+          </a>
+        </li>
+
+        <li class="game-card" id="carte-catalogue-mots-en-fuite">
+          <a class="game-card-link" id="lien-catalogue-mots" href="fiche-lanterne.html#fiche-lanterne">
+            <img class="card-cover" src="medias/item-2-mots-en-fuite.webp" alt="Cartes du jeu Mots en fuite" />
+            <span class="tag">Ambiance</span>
+            <h3>Mots en fuite</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>4 à 10 joueurs · dès 10 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>20 min</span>
+            </p>
+          </a>
+        </li>
+
+        <li class="game-card" id="carte-catalogue-batisseurs">
+          <a class="game-card-link" id="lien-catalogue-batisseurs" href="fiche-lanterne.html#fiche-lanterne">
+            <img class="card-cover" src="medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" />
+            <span class="tag">Famille</span>
+            <h3>Les Petits Bâtisseurs</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>2 à 4 joueurs · dès 6 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>30 min</span>
+            </p>
+          </a>
+        </li>
+
+        <li class="game-card" id="carte-catalogue-archipel">
+          <a class="game-card-link" id="lien-catalogue-archipel" href="fiche-lanterne.html#fiche-lanterne">
+            <img class="card-cover" src="medias/item-4-archipel.webp" alt="Plateau du jeu Archipel" />
+            <span class="tag">Stratégie</span>
+            <h3>Archipel</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>2 à 4 joueurs · dès 12 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>1 h 30</span>
+            </p>
+          </a>
+        </li>
+
+        <li class="game-card" id="carte-catalogue-tchou-tchou">
+          <a class="game-card-link" id="lien-catalogue-tchou" href="fiche-lanterne.html#fiche-lanterne">
+            <img class="card-cover" src="medias/item-5-tchou-tchou (1).webp" alt="Jeu de société Tchou Tchou" />
+            <span class="tag">Famille</span>
+            <h3>Tchou Tchou</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>2 à 4 joueurs · dès 5 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>25 min</span>
+            </p>
+          </a>
+        </li>
+
+        <li class="game-card" id="carte-catalogue-duel">
+          <a class="game-card-link" id="lien-catalogue-duel" href="fiche-lanterne.html#fiche-lanterne">
+            <img class="card-cover" src="medias/item-6-duel.webp" alt="Plateau et cartes du jeu Duel" />
+            <span class="tag">Stratégie</span>
+            <h3>Duel</h3>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <span>2 joueurs · dès 10 ans</span>
+            </p>
+            <p class="card-meta">
+              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <span>30 min</span>
+            </p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer-contact">
+    <div class="container">
+      <p class="footer-brand" id="footer-brand">
+        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <strong>Le Dé Rouge</strong>
+      </p>
+      <p class="footer-role" id="footer-role">Ludothèque associative</p>
+      <address class="footer-address" id="footer-adresse">
+        7 place des Halles, 25400 Audincourt<br />
+        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+      </address>
+      <ul class="footer-contact-list" id="footer-contacts">
+        <li>
+          <a id="lien-email" href="mailto:bonjour@lederouge.fr">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <span>bonjour@lederouge.fr</span>
+          </a>
+        </li>
+        <li>
+          <a id="lien-telephone" href="tel:+33353010033">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <span>03 53 01 00 33</span>
+          </a>
+        </li>
+      </ul>
+      <hr class="footer-sep" />
+      <ul class="footer-links" id="footer-liens">
+        <li><a id="footer-lien-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+        <li><a id="footer-lien-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
+        <li><a id="footer-lien-contact" href="#footer-contact">Contact</a></li>
+        <li><a id="footer-lien-mentions" href="#mentions-legales">Mentions légales</a></li>
+      </ul>
+      <p class="footer-legal" id="mentions-legales">
+        © 2027 Le Dé Rouge — association loi 1901
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("menu-toggle");
+      const nav = document.getElementById("nav-principale");
+      if (!btn || !nav) return;
+
+      btn.addEventListener("click", () => {
+        const willOpen = nav.hasAttribute("hidden");
+        if (willOpen) {
+          nav.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.setAttribute("aria-label", "Fermer le menu");
+        } else {
+          nav.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          btn.setAttribute("aria-label", "Ouvrir le menu");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

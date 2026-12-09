@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La ludothèque — Le Dé Rouge</title>
+  <link rel="stylesheet" href="src/css/ludique.css" />
+</head>
+<body id="top-ludotheque">
+  <a class="skip-link" href="#page-ludotheque">Aller au contenu principal</a>
+
+  <header class="site-header" id="site-header-ludotheque">
+    <div class="container header-inner">
+      <a class="brand" id="brand-ludotheque" href="index.html#top">
+        <img class="icon icon-logo" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <span>Le Dé Rouge</span>
+      </a>
+
+      <div class="menu-wrapper" id="menu-wrapper-ludotheque">
+        <button
+          class="menu-btn"
+          id="menu-toggle-ludotheque"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principale-ludotheque"
+          aria-label="Ouvrir le menu"
+        >
+          <img class="icon icon-menu" src="Icones/icône_menu.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <nav class="site-nav" id="nav-principale-ludotheque" aria-label="Navigation principale" hidden>
+          <ul class="nav-list" id="liste-nav-ludotheque">
+            <li><a id="nav-ludo-accueil" href="index.html#top">Accueil</a></li>
+            <li><a id="nav-ludo-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+            <li><a id="nav-ludo-courant" href="ludotheque.html#page-ludotheque" aria-current="page">La ludothèque</a></li>
+            <li><a id="nav-ludo-contact" href="contact.html#page-contact">Contact</a></li>
+            <li><a id="nav-ludo-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="page-ludotheque">
+    <div class="container">
+      <nav class="breadcrumb" id="fil-ariane-ludotheque" aria-label="Fil d'Ariane">
+        <a id="ariane-ludo-accueil" href="index.html#top">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <span id="ariane-ludo-courant" aria-current="page">La ludothèque</span>
+      </nav>
+
+      <section class="section-compact" id="presentation-ludotheque" aria-labelledby="titre-ludotheque">
+        <h1 id="titre-ludotheque">La ludothèque</h1>
+        <p class="lead" id="resume-ludotheque">
+          Ouverte en 2012, la ludothèque du Dé Rouge prête plus de 800 jeux à 350 familles adhérentes. Une association de 25 bénévoles et 2 ludothécaires.
+        </p>
+        <figure class="fiche-hero-figure" id="figure-ludotheque">
+          <img
+            id="img-ludotheque-espace"
+            src="medias/accroche.webp"
+            alt="Espace de jeu et tables de la ludothèque Le Dé Rouge"
+          />
+        </figure>
+      </section>
+
+      <section class="section-compact" id="notre-histoire" aria-labelledby="titre-histoire">
+        <h2 id="titre-histoire">Notre histoire</h2>
+        <p id="histoire-p1">
+          Le Dé Rouge est né d’une soirée entre amis et d’un constat : un bon jeu coûte cher, et on y joue rarement plus de dix fois. Et si on les mettait en commun ?
+        </p>
+        <p id="histoire-p2">
+          Les cent premiers jeux venaient des greniers des fondateurs. Aujourd’hui, la ludothèque en achète une cinquantaine par an, accueille les écoles de la ville le mardi et organise un festival du jeu chaque printemps.
+        </p>
+      </section>
+
+      <section class="quote-banner" id="citation-ludotheque" aria-label="Citation d'équipe">
+        <div class="container">
+          <blockquote>
+            <p>« Le jeu, c’est la seule activité où l’on a le droit de perdre devant tout le monde, et d’en rire. »</p>
+            <footer><cite>— Nadia Benmoussa, ludothécaire</cite></footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section-compact" id="equipe-ludotheque" aria-labelledby="titre-equipe">
+        <h2 id="titre-equipe">L’équipe</h2>
+        <ul class="team-list" id="liste-equipe">
+          <li class="team-member" id="membre-nadia">
+            <strong>Nadia Benmoussa</strong>
+            <span>Ludothécaire</span>
+          </li>
+          <li class="team-member" id="membre-thomas">
+            <strong>Thomas Girard</strong>
+            <span>Ludothécaire</span>
+          </li>
+          <li class="team-member" id="membre-helene">
+            <strong>Hélène Vuillemin</strong>
+            <span>Présidente</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section-compact" id="partenaires-ludotheque" aria-labelledby="titre-partenaires">
+        <h2 id="titre-partenaires">Nos partenaires</h2>
+        <ul class="partners-grid" id="liste-partenaires">
+          <li class="partner-badge" id="partenaire-tilleuls">Centre social Les Tilleuls</li>
+          <li class="partner-badge" id="partenaire-petit-pion">Éditions Petit Pion</li>
+          <li class="partner-badge" id="partenaire-fournil">Boulangerie Le Fournil</li>
+          <li class="partner-badge" id="partenaire-acacias">École des Acacias</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer-ludotheque">
+    <div class="container">
+      <p class="footer-brand">
+        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <strong>Le Dé Rouge</strong>
+      </p>
+      <p class="footer-role">Ludothèque associative</p>
+      <address class="footer-address">
+        7 place des Halles, 25400 Audincourt<br />
+        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+      </address>
+      <ul class="footer-contact-list">
+        <li>
+          <a href="mailto:bonjour@lederouge.fr">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <span>bonjour@lederouge.fr</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+33353010033">
+            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <span>03 53 01 00 33</span>
+          </a>
+        </li>
+      </ul>
+      <hr class="footer-sep" />
+      <ul class="footer-links">
+        <li><a href="jeux.html#catalogue-jeux">Les jeux</a></li>
+        <li><a href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+        <li><a href="contact.html#page-contact">Contact</a></li>
+        <li><a href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+      </ul>
+      <p class="footer-legal" id="mentions-ludotheque">© 2027 Le Dé Rouge — association loi 1901</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("menu-toggle-ludotheque");
+      const nav = document.getElementById("nav-principale-ludotheque");
+      if (!btn || !nav) return;
+      btn.addEventListener("click", () => {
+        const willOpen = nav.hasAttribute("hidden");
+        nav.toggleAttribute("hidden", !willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+        btn.setAttribute("aria-label", willOpen ? "Fermer le menu" : "Ouvrir le menu");
+      });
+    });
+  </script>
+</body>
+</html>
