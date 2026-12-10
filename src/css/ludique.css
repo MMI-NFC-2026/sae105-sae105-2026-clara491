@@ -926,3 +926,19 @@ textarea:focus-visible {
 
   .lead { max-width: 40rem; }
 }
+
+/* Bandeau d'annonce — demande client (ticket #1) */
+.announce-banner {
+  background: var(--c-jaune);
+  color: var(--c-texte);
+  border-bottom: 2px solid var(--c-nuit);
+}
+.announce-banner p {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-s);
+  line-height: 1.45;
+  text-align: center;
+}
+.announce-banner sup { line-height: 0; }
