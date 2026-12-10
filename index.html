@@ -13,7 +13,7 @@
     <a class="brand" id="brand-accueil" href="index.html">
       <img
         class="icon icon-logo"
-        src="Icones/icône_logo-hexagone.svg"
+        src="Assets/Icones/icône_logo-hexagone.svg"
         alt=""
         aria-hidden="true"
       />
@@ -39,10 +39,31 @@
 
       <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
         <ul class="nav-list" id="liste-nav-principale">
+        <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
           <li><a id="nav-jeux" href="jeux.html">Les jeux</a></li>
-          <li><a id="nav-ludotheque" href="index.html">La ludothèque</a></li>
-          <li><a id="nav-soiree" href="index.html">Soirée jeux</a></li>
+         <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
+            <div class="nav-parent-row">
+              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+              <button
+                class="submenu-toggle"
+                id="submenu-jeux-toggle-archipel"
+                type="button"
+                aria-expanded="false"
+                aria-controls="sous-menu-jeux-archipel"
+                aria-label="Afficher les pages liées aux jeux"
+              >
+                ▾
+              </button>
+            </div>
+
+            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+            </ul>
+          </li>
           <li><a id="nav-contact" href="contact.html">Contact</a></li>
+           <li><a id="nav-ludo-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
         </ul>
       </nav>
     </div>

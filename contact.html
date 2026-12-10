@@ -7,12 +7,11 @@
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
 <body id="top-contact">
-  <a class="skip-link" href="#page-contact">Aller au contenu principal</a>
 
   <header class="site-header" id="site-header-contact">
     <div class="container header-inner">
       <a class="brand" id="brand-contact" href="index.html#top">
-        <img class="icon icon-logo" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <img class="icon icon-logo" src="Assets/Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
         <span>Le Dé Rouge</span>
       </a>
 
@@ -25,15 +24,35 @@
           aria-controls="nav-principale-contact"
           aria-label="Ouvrir le menu"
         >
-          <img class="icon icon-menu" src="Icones/icône_menu.svg" alt="" aria-hidden="true" />
+          <img class="icon icon-menu" src="Assets/Icones/icône_menu.svg" alt="" aria-hidden="true" />
         </button>
 
         <nav class="site-nav" id="nav-principale-contact" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-contact">
             <li><a id="nav-contact-accueil" href="index.html#top">Accueil</a></li>
-            <li><a id="nav-contact-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
-            <li><a id="nav-contact-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
-            <li><a id="nav-contact-courant" href="contact.html#page-contact" aria-current="page">Contact</a></li>
+            
+            <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
+            <div class="nav-parent-row">
+              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+              <button
+                class="submenu-toggle"
+                id="submenu-jeux-toggle-archipel"
+                type="button"
+                aria-expanded="false"
+                aria-controls="sous-menu-jeux-archipel"
+                aria-label="Afficher les pages liées aux jeux"
+              >
+                ▾
+              </button>
+            </div>
+
+            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+            </ul>
+          </li>
+          <li><a id="nav-contact" href="contact.html">Contact</a></li>
             <li><a id="nav-contact-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
           </ul>
         </nav>

@@ -7,12 +7,11 @@
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
 <body id="top-archipel">
-  <a class="skip-link" href="#fiche-archipel">Aller au contenu principal</a>
 
   <header class="site-header" id="site-header-archipel">
     <div class="container header-inner">
       <a class="brand" id="brand-archipel" href="index.html#top">
-        <img class="icon icon-logo" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <img class="icon icon-logo" src="Assets/Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
         <span>Le Dé Rouge</span>
       </a>
 
@@ -25,14 +24,33 @@
           aria-controls="nav-principale-archipel"
           aria-label="Ouvrir le menu"
         >
-          <img class="icon icon-menu" src="Icones/icône_menu.svg" alt="" aria-hidden="true" />
+          <img class="icon icon-menu" src="Assets/Icones/icône_menu.svg" alt="" aria-hidden="true" />
         </button>
 
         <nav class="site-nav" id="nav-principale-archipel" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-archipel">
             <li><a id="nav-archipel-accueil" href="index.html#top">Accueil</a></li>
-            <li><a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
-            <li><a id="nav-archipel-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+           <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
+            <div class="nav-parent-row">
+              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+              <button
+                class="submenu-toggle"
+                id="submenu-jeux-toggle-archipel"
+                type="button"
+                aria-expanded="false"
+                aria-controls="sous-menu-jeux-archipel"
+                aria-label="Afficher les pages liées aux jeux"
+              >
+                ▾
+              </button>
+            </div>
+
+            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+            </ul>
+          </li>
             <li><a id="nav-archipel-contact" href="contact.html#page-contact">Contact</a></li>
             <li><a id="nav-archipel-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
           </ul>
@@ -61,7 +79,7 @@
         <figure class="fiche-hero-figure" id="figure-archipel">
           <img
             id="img-archipel-principale"
-            src="medias/item-4-archipel.webp"
+            src="Assets/Medias/item-4-archipel.webp"
             alt="Plateau et éléments du jeu de société Archipel"
           />
           <figcaption id="legende-archipel">
@@ -96,7 +114,7 @@
 
         <a class="btn btn-primary btn-full" id="cta-reserver-archipel" href="contact.html#formulaire-contact">
           <span>Réserver ce jeu</span>
-          <img class="icon icon-arrow icon-invert" src="Icones/icône_fleche.svg" alt="" aria-hidden="true" />
+          <img class="icon icon-arrow icon-invert" src="Assets/Icones/icône_fleche.svg" alt="" aria-hidden="true" />
         </a>
       </section>
 
@@ -104,19 +122,19 @@
         <h2 id="titre-atouts-archipel">Pourquoi on l’aime</h2>
         <ul class="check-list" id="liste-atouts-archipel">
           <li>
-            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-check" src="Assets/Icones/icône_coche.svg" alt="" aria-hidden="true" />
             <span>La carte change à chaque partie</span>
           </li>
           <li>
-            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-check" src="Assets/Icones/icône_coche.svg" alt="" aria-hidden="true" />
             <span>La négociation compte autant que le calcul</span>
           </li>
           <li>
-            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-check" src="Assets/Icones/icône_coche.svg" alt="" aria-hidden="true" />
             <span>Une variante à deux joueurs très réussie</span>
           </li>
           <li>
-            <img class="icon icon-check" src="Icones/icône_coche.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-check" src="Assets/Icones/icône_coche.svg" alt="" aria-hidden="true" />
             <span>Un matériel magnifique, tout en bois</span>
           </li>
         </ul>
@@ -134,12 +152,12 @@
         <div class="gallery-grid" id="galerie-archipel">
           <img
             id="img-archipel-galerie-1"
-            src="medias/fiche-2-galerie-1.webp"
+            src="Assets/Medias/fiche-2-galerie-1.webp"
             alt="Détail des composants et cartes d'Archipel"
           />
           <img
             id="img-archipel-galerie-2"
-            src="medias/fiche-2-galerie-2.webp"
+            src="Assets/Medias/fiche-2-galerie-2.webp"
             alt="Pièces en bois empilées pendant une partie"
           />
         </div>
@@ -152,17 +170,17 @@
             <img
               class="card-cover"
               id="img-autre-jeu-lanterne"
-              src="medias/item-1-lanterne.webp"
+              src="Assets/Medias/item-1-lanterne.webp"
               alt="Partie du jeu Lanterne autour de la table"
             />
             <span class="tag">Coopératif</span>
             <h3>Lanterne</h3>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
               <span>2 à 5 joueurs · dès 8 ans</span>
             </p>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>45 min</span>
             </p>
           </a>
@@ -174,7 +192,7 @@
   <footer class="site-footer" id="footer-archipel">
     <div class="container">
       <p class="footer-brand">
-        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <img class="icon icon-logo icon-invert" src="Assets/Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
         <strong>Le Dé Rouge</strong>
       </p>
       <p class="footer-role">Ludothèque associative</p>
@@ -185,13 +203,13 @@
       <ul class="footer-contact-list">
         <li>
           <a href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>

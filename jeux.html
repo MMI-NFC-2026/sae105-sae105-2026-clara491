@@ -7,14 +7,13 @@
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
 <body id="top-catalogue">
-  <a class="skip-link" href="#catalogue-jeux">Aller au contenu principal</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" id="brand-catalogue" href="index.html#top">
         <img
           class="icon icon-logo"
-          src="Icones/icône_logo-hexagone.svg"
+          src="Assets/Icones/icône_logo-hexagone.svg"
           alt=""
           aria-hidden="true"
         />
@@ -32,7 +31,7 @@
         >
           <img
             class="icon icon-menu"
-            src="Icones/icône_menu.svg"
+            src="Assets/Icones/icône_menu.svg"
             alt=""
             aria-hidden="true"
           />
@@ -41,10 +40,29 @@
         <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-principale">
             <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
-            <li><a id="nav-jeux" href="jeux.html#catalogue-jeux" aria-current="page">Les jeux</a></li>
-            <li><a id="nav-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
-            <li><a id="nav-soiree" href="index.html#soiree-jeux">Soirée jeux</a></li>
-            <li><a id="nav-contact" href="#footer-contact">Contact</a></li>
+           <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
+            <div class="nav-parent-row">
+              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+              <button
+                class="submenu-toggle"
+                id="submenu-jeux-toggle-archipel"
+                type="button"
+                aria-expanded="false"
+                aria-controls="sous-menu-jeux-archipel"
+                aria-label="Afficher les pages liées aux jeux"
+              >
+                ▾
+              </button>
+            </div>
+
+            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+            </ul>
+          </li>
+            <li><a id="nav-contact" href="contact.html">Contact</a></li>
+            <li><a id="nav-ludo-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
           </ul>
         </nav>
       </div>
@@ -85,96 +103,46 @@
 
       <ul class="cards-list" id="liste-jeux">
         <li class="game-card" id="carte-catalogue-lanterne">
-          <a class="game-card-link" id="lien-catalogue-lanterne" href="fiche-lanterne.html#fiche-lanterne">
-            <img class="card-cover" src="medias/item-1-lanterne.webp" alt="Partie du jeu Lanterne autour de la table" />
-            <span class="tag">Coopératif</span>
+
+            <img class="card-cover" src="Assets/Medias/item-1-lanterne.webp" alt="Partie du jeu Lanterne autour de la table" width="500" height="300" />
+            <p>Coopératif</p>
             <h3>Lanterne</h3>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
               <span>2 à 5 joueurs · dès 8 ans</span>
-            </p>
+              </p>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>45 min</span>
             </p>
           </a>
         </li>
 
         <li class="game-card" id="carte-catalogue-mots-en-fuite">
-          <a class="game-card-link" id="lien-catalogue-mots" href="fiche-lanterne.html#fiche-lanterne">
-            <img class="card-cover" src="medias/item-2-mots-en-fuite.webp" alt="Cartes du jeu Mots en fuite" />
-            <span class="tag">Ambiance</span>
+            <img class="card-cover" src="Assets/Medias/item-2-mots-en-fuite.webp" alt="Cartes du jeu Mots en fuite" width="500" height="300" />
+            <p>Ambiance</p>
             <h3>Mots en fuite</h3>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
               <span>4 à 10 joueurs · dès 10 ans</span>
             </p>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>20 min</span>
             </p>
           </a>
         </li>
 
         <li class="game-card" id="carte-catalogue-batisseurs">
-          <a class="game-card-link" id="lien-catalogue-batisseurs" href="fiche-lanterne.html#fiche-lanterne">
-            <img class="card-cover" src="medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" />
-            <span class="tag">Famille</span>
+            <img class="card-cover" src="Assets/Medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" width="500" height="300" />
+            <p>Famille</p>
             <h3>Les Petits Bâtisseurs</h3>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
               <span>2 à 4 joueurs · dès 6 ans</span>
             </p>
             <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
-              <span>30 min</span>
-            </p>
-          </a>
-        </li>
-
-        <li class="game-card" id="carte-catalogue-archipel">
-          <a class="game-card-link" id="lien-catalogue-archipel" href="fiche-lanterne.html#fiche-lanterne">
-            <img class="card-cover" src="medias/item-4-archipel.webp" alt="Plateau du jeu Archipel" />
-            <span class="tag">Stratégie</span>
-            <h3>Archipel</h3>
-            <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
-              <span>2 à 4 joueurs · dès 12 ans</span>
-            </p>
-            <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
-              <span>1 h 30</span>
-            </p>
-          </a>
-        </li>
-
-        <li class="game-card" id="carte-catalogue-tchou-tchou">
-          <a class="game-card-link" id="lien-catalogue-tchou" href="fiche-lanterne.html#fiche-lanterne">
-            <img class="card-cover" src="medias/item-5-tchou-tchou (1).webp" alt="Jeu de société Tchou Tchou" />
-            <span class="tag">Famille</span>
-            <h3>Tchou Tchou</h3>
-            <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
-              <span>2 à 4 joueurs · dès 5 ans</span>
-            </p>
-            <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
-              <span>25 min</span>
-            </p>
-          </a>
-        </li>
-
-        <li class="game-card" id="carte-catalogue-duel">
-          <a class="game-card-link" id="lien-catalogue-duel" href="fiche-lanterne.html#fiche-lanterne">
-            <img class="card-cover" src="medias/item-6-duel.webp" alt="Plateau et cartes du jeu Duel" />
-            <span class="tag">Stratégie</span>
-            <h3>Duel</h3>
-            <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_groupe.svg" alt="" aria-hidden="true" />
-              <span>2 joueurs · dès 10 ans</span>
-            </p>
-            <p class="card-meta">
-              <img class="icon icon-inline" src="Icones/icône_horloge.svg" alt="" aria-hidden="true" />
+              <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>30 min</span>
             </p>
           </a>
@@ -211,8 +179,8 @@
       <hr class="footer-sep" />
       <ul class="footer-links" id="footer-liens">
         <li><a id="footer-lien-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
-        <li><a id="footer-lien-ludotheque" href="index.html#comment-ca-marche">La ludothèque</a></li>
-        <li><a id="footer-lien-contact" href="#footer-contact">Contact</a></li>
+        <li><a id="footer-lien-ludotheque" href="la-ludotheque.html#comment-ca-marche">La ludothèque</a></li>
+        <li><a id="footer-lien-contact" href="contact.html">Contact</a></li>
         <li><a id="footer-lien-mentions" href="#mentions-legales">Mentions légales</a></li>
       </ul>
       <p class="footer-legal" id="mentions-legales">
