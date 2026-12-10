@@ -1,0 +1,931 @@
+/* =========================================================
+   LE DÉ ROUGE — Ludothèque associative
+   Charte « Ludique » · Grandstander + Lexend · mobile first
+   ---------------------------------------------------------
+   1.  Variables (Frame 1 Couleurs + Frame 2 Typographie)
+   2.  Base
+   3.  Utilitaires
+   4.  En-tête, menu mobile plein écran, sous-menu
+   5.  Fil d'Ariane, tags, badges, boutons
+   6.  Sections communes
+   7.  Accueil : hero, étapes numérotées (counter), citation
+   8.  Cartes de jeu — DÉFI LUDIQUE (inclinées qui se redressent)
+   9.  Fiches jeu : en-tête, panneau d'infos, coches, galerie
+   10. Formulaires : filtres + contact
+   11. Ludothèque : équipe, partenaires
+   12. Contact : coordonnées, plan
+   13. 404
+   14. Pied de page
+   15. Accessibilité : mouvement réduit
+   16. Grands écrans
+   ========================================================= */
+
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  /* Fonds */
+  --c-gris-fond: #f5ede3;
+  --c-creme: #fffaf2;
+  --c-peche: #ffead6;
+  --c-peche-fonce: #f0d8bd;
+  --c-nuit: #2a1e5c;
+  /* Écriture */
+  --c-texte: #1f1a33;
+  --c-texte-doux: #554e66;
+  --c-texte-clair: #fffaf2;
+  --c-jaune: #ffd166;
+  --c-vert: #0a8f6a;
+  /* Boutons */
+  --c-violet: #6a2bd9;
+  --c-violet-fonce: #5420b3;  /* survol, dérivé du violet */
+
+  /* Polices */
+  --f-titre: "Grandstander", "Comic Sans MS", system-ui, sans-serif;
+  --f-texte: "Lexend", "Segoe UI", system-ui, sans-serif;
+
+  /* Échelle typo (Frame 2) */
+  --fs-h1: 2.625rem;     /* 42 · ExtraBold · 105 % · -2 %   */
+  --fs-h2: 2.0625rem;    /* 33 · ExtraBold · 110 % · -1,5 % */
+  --fs-h3: 1.6875rem;    /* 27 · SemiBold  · 120 % · -1 %   */
+  --fs-h4: 1.3125rem;    /* 21 · SemiBold  · 125 %          */
+  --fs-lead: 1.3125rem;  /* 21 · Lexend Regular · 145 %     */
+  --fs-m: 1.0625rem;     /* 17 · Lexend · 155 %             */
+  --fs-s: 0.875rem;      /* 14 · Lexend Regular · 145 %     */
+  --fs-label: 0.875rem;  /* 14 · Lexend Bold · 120 % · +4 % · MAJ */
+  --fs-xs: 0.75rem;      /* petites mentions                */
+
+  /* Espacements */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  /* Formes */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-pill: 999px;
+  --ombre: 0 6px 16px rgb(42 30 92 / 0.12);
+  --ombre-forte: 0 14px 28px rgb(42 30 92 / 0.2);
+
+  /* Défi ludique */
+  --inclinaison: -2.5deg;
+  --duree: 250ms;
+
+  --largeur-max: 72rem;
+  --hauteur-header: 3.5rem;
+}
+
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hauteur-header) + var(--sp-4));
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-texte);
+  font-size: var(--fs-m);
+  line-height: 1.55;
+  color: var(--c-texte);
+  background: var(--c-creme);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--f-titre);
+  color: inherit;
+  margin: 0 0 var(--sp-4);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h2); font-weight: 800; line-height: 1.10; letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.20; letter-spacing: -0.01em; }
+h4 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.25; }
+
+p { margin: 0 0 var(--sp-4); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--c-violet); text-underline-offset: 0.2em; }
+a:hover { color: var(--c-violet-fonce); }
+
+:focus-visible {
+  outline: 3px solid var(--c-violet);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+
+figure { margin: 0; }
+
+address { font-style: normal; }
+
+/* Style « label » de la charte */
+label,
+dt,
+.tag,
+.badge,
+.filter-title {
+  font-family: var(--f-texte);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 3. UTILITAIRES ---------- */
+.container {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lead,
+.hero-text {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--c-texte);
+}
+
+.icon { flex-shrink: 0; }
+.icon-inline { width: 1em; height: 1em; }
+.icon-invert { filter: brightness(0) invert(1); }   /* icône claire sur fond nuit */
+
+
+/* ---------- 4. EN-TÊTE + MENU ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--c-creme);
+  border-bottom: 1px solid var(--c-peche-fonce);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--hauteur-header);
+}
+
+.brand {
+  position: relative;
+  z-index: 70;                     /* reste visible au-dessus du menu ouvert */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--f-titre);
+  font-weight: 800;
+  font-size: var(--fs-m);
+  color: var(--c-texte);
+  text-decoration: none;
+}
+.brand:hover { color: var(--c-texte); }
+.icon-logo { width: 1.1em; height: 1.1em; }
+
+.menu-btn {
+  position: relative;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 44px;                      /* zone tactile minimale */
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.icon-menu { width: 24px; height: 24px; }
+
+/* Bouton en mode « fermer » : la croix remplace l'icône */
+.menu-btn[aria-expanded="true"] .icon-menu { display: none; }
+.menu-btn[aria-expanded="true"]::before {
+  content: "✕";
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--c-texte-clair);
+}
+
+/* Menu mobile : plein écran violet nuit */
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  padding: calc(var(--hauteur-header) + var(--sp-5)) var(--sp-4) var(--sp-6);
+  background: var(--c-nuit);
+}
+.site-nav[hidden] { display: none; }
+
+/* Quand le menu est ouvert : logo clair, page figée */
+.site-header:has(.menu-btn[aria-expanded="true"]) .brand { color: var(--c-texte-clair); }
+.site-header:has(.menu-btn[aria-expanded="true"]) .icon-logo { filter: brightness(0) invert(1); }
+body:has(.menu-btn[aria-expanded="true"]) { overflow: hidden; }
+
+.nav-list,
+.sub-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--sp-2) 0;
+  font-family: var(--f-titre);
+  font-size: var(--fs-h4);
+  font-weight: 800;
+  color: var(--c-texte-clair);
+  text-decoration: none;
+}
+.nav-list a:hover { color: var(--c-jaune); }
+
+/* Page courante : couleur ET soulignement (pas la couleur seule) */
+.nav-list a[aria-current="page"] {
+  color: var(--c-jaune);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.nav-parent-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.submenu-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  color: var(--c-texte-clair);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--duree);
+}
+.submenu-toggle[aria-expanded="true"] { transform: rotate(180deg); }
+
+.sub-nav-list { padding-left: var(--sp-4); border-left: 2px solid var(--c-jaune); }
+.sub-nav-list[hidden] { display: none; }
+.sub-nav-list a {
+  font-family: var(--f-texte);
+  font-size: var(--fs-m);
+  font-weight: 700;
+}
+
+
+/* ---------- 5. FIL D'ARIANE, TAGS, BOUTONS ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: var(--sp-4) 0 var(--sp-5);
+  font-size: var(--fs-xs);
+  color: var(--c-texte-doux);
+}
+.breadcrumb a { color: inherit; }
+.breadcrumb [aria-current="page"] { font-weight: 700; color: var(--c-texte); }
+
+.tag,
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-size: var(--fs-xs);
+  background: var(--c-jaune);
+  color: var(--c-texte);
+  border-radius: var(--radius-pill);
+}
+.badge { margin-bottom: var(--sp-3); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-5);
+  font: 700 var(--fs-s) / 1.2 var(--f-texte);
+  text-decoration: none;
+  border: 2px solid var(--c-nuit);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--duree), color var(--duree), transform var(--duree);
+}
+.btn .icon { width: 1em; height: 1em; }
+
+.btn-primary { background: var(--c-violet); color: var(--c-texte-clair); }
+.btn-primary:hover { background: var(--c-violet-fonce); color: var(--c-texte-clair); }
+
+.btn-outline { background: transparent; color: var(--c-texte); border-color: var(--c-texte); }
+.btn-outline:hover { background: var(--c-texte); color: var(--c-texte-clair); }
+
+.btn-full { width: 100%; }
+
+
+/* ---------- 6. SECTIONS COMMUNES ---------- */
+.section { padding-block: var(--sp-6); }
+.section-compact { margin-block: var(--sp-6); }
+.section-compact h2 { font-size: var(--fs-h3); }
+
+.panel-peach {
+  background: var(--c-peche);
+  padding-block: var(--sp-6) var(--sp-7);
+}
+
+.section-intro { color: var(--c-texte-doux); }
+
+main { padding-bottom: var(--sp-6); }
+#contenu-principal { padding-bottom: 0; }
+
+
+/* ---------- 7. ACCUEIL ---------- */
+.hero { padding-block: var(--sp-5) var(--sp-6); }
+.hero .btn { margin-top: var(--sp-2); }
+
+.hero-figure { margin-top: var(--sp-5); }
+.hero-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+  background: var(--c-peche);
+}
+
+/* Étapes numérotées — DÉFI : counter()
+   Le <ol> garde la numérotation pour les lecteurs d'écran ;
+   le chiffre décoratif est masqué pour eux (texte alternatif vide). */
+.steps-list {
+  list-style: none;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  counter-reset: etape;
+  display: grid;
+  gap: var(--sp-5);
+}
+.step-item {
+  counter-increment: etape;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: var(--sp-3);
+}
+.step-item::before {
+  content: counter(etape);
+  content: counter(etape) / "";
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-family: var(--f-titre);
+  font-weight: 800;
+  font-size: var(--fs-m);
+  background: var(--c-jaune);
+  border-radius: 50%;
+  transform: rotate(-6deg);
+}
+.step-item h3 { font-size: var(--fs-h4); margin: 0.3rem 0 var(--sp-1); }
+.step-item p { font-size: var(--fs-s); line-height: 1.45; margin: 0; }
+
+/* Citation */
+.quote-banner {
+  padding-block: var(--sp-6);
+  background: var(--c-nuit);
+  color: var(--c-texte-clair);
+}
+.quote-banner blockquote { margin: 0; }
+.quote-banner p {
+  font-family: var(--f-titre);
+  font-size: var(--fs-h4);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.quote-banner footer { margin: 0; }
+.quote-banner cite {
+  font-style: normal;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--c-jaune);
+}
+/* Dans une page à conteneur (ludothèque) : la citation devient une carte */
+main .container .quote-banner {
+  margin-block: var(--sp-6);
+  padding: var(--sp-5);
+  border-radius: var(--radius-m);
+}
+main .container .quote-banner .container { padding: 0; }
+
+#soiree-jeux { padding-bottom: var(--sp-7); }
+
+
+/* ---------- 8. CARTES DE JEU — DÉFI LUDIQUE ---------- */
+.cards-list {
+  list-style: none;
+  margin: var(--sp-5) 0 var(--sp-6);
+  padding: 0;
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.game-card {
+  position: relative;
+  background: var(--c-creme);
+  border: 1px solid var(--c-peche-fonce);
+  border-radius: var(--radius-l);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+  transform: rotate(var(--inclinaison));
+  transition: transform var(--duree) ease, box-shadow var(--duree) ease;
+}
+/* Inclinaison alternée, comme des cartes posées sur la table */
+.cards-list > .game-card:nth-child(2n) { --inclinaison: 2deg; }
+.cards-list > .game-card:nth-child(3n) { --inclinaison: -1.5deg; }
+
+/* La carte se redresse : à la souris ET au clavier */
+.game-card:hover,
+.game-card:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: var(--ombre-forte);
+}
+
+.card-cover {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--c-peche);
+}
+
+.card-body { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+.card-body h3 { font-size: var(--fs-h4); margin: var(--sp-2) 0 var(--sp-1); }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-s);
+  line-height: 1.45;
+  color: var(--c-texte-doux);
+}
+.card-meta:last-child { margin-bottom: 0; }
+
+/* Compatibilité : cartes écrites SANS <div class="card-body"> */
+.game-card > :not(img):not(a):not(.card-body),
+.game-card-link > :not(img):not(.card-body) {
+  margin-inline: var(--sp-4);
+}
+.game-card > .tag,
+.game-card > p:has(.tag),
+.game-card-link > .tag { display: inline-block; margin-top: var(--sp-3); margin-bottom: 0; }
+.game-card > h3,
+.game-card-link > h3 { font-size: var(--fs-h4); margin-block: var(--sp-2) var(--sp-1); }
+.game-card > p,
+.game-card-link > p {
+  margin-block: 0 var(--sp-1);
+  font-size: var(--fs-s);
+  line-height: 1.45;
+  color: var(--c-texte-doux);
+}
+.game-card > :last-child:not(a),
+.game-card-link > :last-child { margin-bottom: var(--sp-4); }
+
+/* Toute la carte cliquable */
+.game-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.game-card-link:hover { color: inherit; }
+.game-card-link:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+.game-card-link:focus-visible { outline-offset: -4px; border-radius: var(--radius-l); }
+
+.section-compact > .game-card { max-width: 24rem; }
+
+
+/* ---------- 9. FICHES JEU ---------- */
+.fiche-header .tag { margin-bottom: var(--sp-3); }
+
+.fiche-hero-figure { margin-top: var(--sp-5); }
+.fiche-hero-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+  background: var(--c-peche);
+}
+.fiche-hero-figure figcaption {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-texte-doux);
+}
+
+.meta-panel {
+  margin-block: var(--sp-6);
+  padding: var(--sp-5);
+  background: var(--c-peche);
+  border-radius: var(--radius-m);
+}
+.meta-list {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-5);
+}
+.meta-item dt { color: var(--c-texte-doux); font-size: var(--fs-xs); }
+.meta-item dd { margin: 0; font-weight: 700; }
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: var(--fs-s);
+  line-height: 1.45;
+}
+.icon-check { width: 1.1em; height: 1.1em; margin-top: 0.15em; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+  background: var(--c-peche);
+}
+
+
+/* ---------- 10. FORMULAIRES ---------- */
+.filter-panel {
+  margin-block: var(--sp-5);
+  padding: var(--sp-5) var(--sp-4);
+  background: var(--c-peche);
+  border-radius: var(--radius-m);
+}
+.filter-title { margin-bottom: var(--sp-4); font-size: var(--fs-xs); }
+
+.filter-panel form { display: grid; gap: var(--sp-4); justify-items: start; }
+
+.field-group {
+  display: grid;
+  gap: var(--sp-1);
+  width: 100%;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  font: inherit;
+  font-size: var(--fs-m);          /* ≥ 16 px : pas de zoom auto sur iPhone */
+  color: var(--c-texte);
+  background: #fff;
+  border: 1.5px solid var(--c-texte-doux);
+  border-radius: var(--radius-s);
+}
+textarea { min-height: 8rem; resize: vertical; }
+::placeholder { color: var(--c-texte-doux); opacity: 1; }
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--c-violet);
+  outline-offset: 1px;
+  border-color: var(--c-violet);
+}
+
+.field-hint { font-size: var(--fs-xs); color: var(--c-texte-doux); }
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+.checkbox-group input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  flex-shrink: 0;
+  accent-color: var(--c-violet);
+}
+.checkbox-group label {
+  font-size: var(--fs-s);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+}
+
+.results-count { font-size: var(--fs-s); color: var(--c-texte-doux); }
+
+
+/* ---------- 11. LUDOTHÈQUE ---------- */
+.team-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+}
+.team-member strong { display: block; }
+.team-member span { font-size: var(--fs-s); color: var(--c-texte-doux); }
+
+.partners-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+.partner-badge {
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+  padding: var(--sp-3);
+  text-align: center;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--c-nuit);
+  color: var(--c-texte-clair);
+  border-radius: var(--radius-s);
+}
+
+
+/* ---------- 12. CONTACT ---------- */
+.contact-details-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  font-size: var(--fs-s);
+}
+.contact-details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+.contact-details-list .icon-inline { margin-top: 0.2em; }
+
+.map-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  margin-top: var(--sp-5);
+  padding: var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--c-texte-doux);
+  background: var(--c-gris-fond);
+  border-radius: var(--radius-m);
+}
+.map-placeholder p { margin: 0; }
+
+
+/* ---------- 13. 404 ---------- */
+.error-code {
+  font-family: var(--f-titre);
+  font-size: var(--fs-h4);
+  font-weight: 800;
+  color: var(--c-violet);
+  margin: var(--sp-6) 0 var(--sp-2);
+}
+.error-search {
+  display: grid;
+  gap: var(--sp-2);
+  margin-block: var(--sp-5);
+}
+.error-search input { border: 2px solid var(--c-violet); }
+
+
+/* ---------- 14. PIED DE PAGE ---------- */
+.site-footer {
+  padding-block: var(--sp-6) var(--sp-5);
+  background: var(--c-nuit);
+  color: var(--c-texte-clair);
+  font-size: var(--fs-s);
+  line-height: 1.6;
+}
+.site-footer p { margin-bottom: var(--sp-2); }
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4) !important;
+  font-family: var(--f-titre);
+  font-size: var(--fs-m);
+}
+.footer-brand .icon-logo { width: 1.1em; height: 1.1em; }
+.footer-role { font-weight: 700; margin-bottom: 0 !important; }
+.footer-address { margin-bottom: var(--sp-4); }
+
+.footer-contact-list,
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 24px;
+  color: var(--c-texte-clair);
+  text-decoration: none;
+}
+.site-footer a:hover { color: var(--c-jaune); text-decoration: underline; }
+
+.footer-sep {
+  margin: var(--sp-5) 0;
+  border: 0;
+  border-top: 1px solid rgb(255 250 242 / 0.25);
+}
+.footer-legal {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-xs);
+  color: var(--c-jaune);
+}
+
+
+/* ---------- 15. ACCESSIBILITÉ : MOUVEMENT RÉDUIT ----------
+   Piège du défi Ludique : cartes penchées + animations.
+   Pour les personnes sensibles au mouvement, on coupe
+   les transitions et on remet tout droit.                 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .game-card,
+  .game-card:hover,
+  .game-card:focus-within,
+  .step-item::before {
+    transform: none;
+  }
+}
+
+
+/* ---------- 16. GRANDS ÉCRANS ---------- */
+@media (min-width: 40em) {
+  .container { padding-inline: var(--sp-6); }
+  .cards-list { grid-template-columns: repeat(2, 1fr); }
+  .partners-grid { grid-template-columns: repeat(4, 1fr); }
+  .team-list { grid-template-columns: repeat(3, 1fr); }
+  .meta-list { grid-template-columns: repeat(2, 1fr); }
+  .filter-panel form {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+  #form-contact-message { grid-template-columns: 1fr 1fr; }
+  #form-contact-message > :is(#groupe-objet, #groupe-message, .checkbox-group) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 64em) {
+  /* Menu horizontal */
+  .menu-btn { display: none; }
+  .site-nav,
+  .site-nav[hidden] {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+  .nav-list a {
+    font-size: var(--fs-s);
+    font-family: var(--f-texte);
+    font-weight: 700;
+    color: var(--c-texte);
+  }
+  .nav-list a:hover { color: var(--c-violet); }
+  .nav-list a[aria-current="page"] { color: var(--c-violet); }
+
+  .submenu-toggle { width: 32px; height: 32px; color: var(--c-texte); }
+  .nav-item-has-sub { position: relative; }
+  .sub-nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 12rem;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--c-nuit);
+    border: 0;
+    border-radius: var(--radius-m);
+    box-shadow: var(--ombre-forte);
+  }
+  .sub-nav-list a { color: var(--c-texte-clair); }
+  .sub-nav-list a:hover { color: var(--c-jaune); }
+
+  .cards-list { grid-template-columns: repeat(3, 1fr); }
+
+  /* Accueil en deux colonnes */
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: var(--sp-7);
+    align-items: center;
+  }
+  .hero .container > :not(.hero-figure) { grid-column: 1; }
+  .hero-figure { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .hero .btn { justify-self: start; }
+
+  .steps-list { grid-template-columns: repeat(3, 1fr); }
+
+  /* Fiche jeu : infos à droite */
+  #fiche-lanterne > .container,
+  #fiche-archipel > .container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+  #fiche-lanterne .breadcrumb,
+  #fiche-archipel .breadcrumb { grid-column: 1 / -1; }
+  .fiche-header { grid-column: 1; }
+  .meta-panel {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    position: sticky;
+    top: calc(var(--hauteur-header) + var(--sp-4));
+    margin-top: 0;
+  }
+  #fiche-lanterne .section-compact,
+  #fiche-archipel .section-compact { grid-column: 1; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Contact : formulaire + coordonnées côte à côte */
+  #page-contact > .container {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+  #page-contact > .container > :is(.breadcrumb, h1, .lead) { grid-column: 1 / -1; }
+  #page-contact #nous-trouver { margin-top: var(--sp-5); }
+
+  /* Pied de page en colonnes */
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: var(--sp-6);
+  }
+  .footer-brand,
+  .footer-role,
+  .footer-address { grid-column: 1; }
+  .footer-contact-list { grid-column: 2; grid-row: 1 / span 3; align-content: start; }
+  .footer-sep { display: none; }
+  .footer-links { grid-column: 3; grid-row: 1 / span 3; align-content: start; }
+  .footer-legal { grid-column: 1 / -1; }
+
+  .lead { max-width: 40rem; }
+}
