@@ -56,9 +56,9 @@
             </div>
 
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel" aria-current="page">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne" aria-current="page">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque" aria-current="page">La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne" >Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludothèque.html#page-ludotheque" >La ludothèque</a></li>
             </ul>
           </li>
             <li><a id="nav-contact" href="contact.html">Contact</a></li>
@@ -144,6 +144,31 @@
               <span>30 min</span>
             </p>
         </li>
+        <li class="game-card" id="carte-catalogue-archipel">
+  <a class="game-card-link" href="archipel.html">
+    <img class="card-cover" src="Assets/medias/item-4-archipel.webp" alt="Carte maritime du jeu Archipel parcourue de routes" width="500" height="300" loading="lazy" />
+    <p><span class="tag">Stratégie</span></p>
+    <h3>Archipel</h3>
+    <p class="card-meta"><img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" /><span>2 à 4 joueurs · dès 12 ans</span></p>
+    <p class="card-meta"><img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" /><span>1 h 30</span></p>
+  </a>
+</li>
+
+<li class="game-card" id="carte-catalogue-tchou-tchou">
+  <img class="card-cover" src="Assets/medias/item-5-tchou-tchou.webp" alt="Dés et pions colorés du jeu Tchou-tchou" width="500" height="300" loading="lazy" />
+  <p><span class="tag">Famille</span></p>
+  <h3>Tchou-tchou</h3>
+  <p class="card-meta"><img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" /><span>2 à 5 joueurs · dès 7 ans</span></p>
+  <p class="card-meta"><img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" /><span>40 min</span></p>
+</li>
+
+<li class="game-card" id="carte-catalogue-duel">
+  <img class="card-cover" src="Assets/medias/item-6-duel.webp" alt="Deux joueurs face à face, un jeu entre eux" width="500" height="300" loading="lazy" />
+  <p><span class="tag">Stratégie</span></p>
+  <h3>Duel</h3>
+  <p class="card-meta"><img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" /><span>2 joueurs · dès 10 ans</span></p>
+  <p class="card-meta"><img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" /><span>15 min</span></p>
+</li>
       </ul>
     </div>
   </main>
@@ -207,4 +232,15 @@
     });
   </script>
 </body>
+<script>
+  document.querySelectorAll(".submenu-toggle").forEach((t) => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    if (!sub) return;
+    t.addEventListener("click", () => {
+      const open = sub.hasAttribute("hidden");
+      sub.toggleAttribute("hidden", !open);
+      t.setAttribute("aria-expanded", String(open));
+    });
+  });
+</script>
 </html>

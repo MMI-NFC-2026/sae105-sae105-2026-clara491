@@ -47,9 +47,9 @@
             </div>
 
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludothèque.html#page-ludotheque">La ludothèque</a></li>
             </ul>
           </li>
           <li><a id="nav-contact" href="contact.html" aria-current="page">Contact</a></li>
@@ -131,7 +131,7 @@
           </li>
           <li>
             <img class="icon icon-inline" src="Assets/Icones/icône_calendrier.svg" alt="" aria-hidden="true" />
-            <span>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h</span>
+            <span>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h  · dimanche 14 h – 18 h</span>
           </li>
           <li>
             <img class="icon icon-inline" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
@@ -200,4 +200,15 @@
     });
   </script>
 </body>
+<script>
+  document.querySelectorAll(".submenu-toggle").forEach((t) => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    if (!sub) return;
+    t.addEventListener("click", () => {
+      const open = sub.hasAttribute("hidden");
+      sub.toggleAttribute("hidden", !open);
+      t.setAttribute("aria-expanded", String(open));
+    });
+  });
+</script>
 </html>

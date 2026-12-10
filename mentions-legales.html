@@ -46,9 +46,9 @@
             </div>
 
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque">La ludothèque</a></li>
             </ul>
           </li>
             <li><a id="nav-mentions-contact" href="contact.html#page-contact">Contact</a></li>
@@ -113,13 +113,13 @@
       <ul class="footer-contact-list">
         <li>
           <a href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>
@@ -149,4 +149,15 @@
     });
   </script>
 </body>
+<script>
+  document.querySelectorAll(".submenu-toggle").forEach((t) => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    if (!sub) return;
+    t.addEventListener("click", () => {
+      const open = sub.hasAttribute("hidden");
+      sub.toggleAttribute("hidden", !open);
+      t.setAttribute("aria-expanded", String(open));
+    });
+  });
+</script>
 </html>

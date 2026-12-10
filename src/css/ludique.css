@@ -2,23 +2,6 @@
    LE DÉ ROUGE — Ludothèque associative
    Charte « Ludique » · Grandstander + Lexend · mobile first
    ---------------------------------------------------------
-   1.  Variables (Frame 1 Couleurs + Frame 2 Typographie)
-   2.  Base
-   3.  Utilitaires
-   4.  En-tête, menu mobile plein écran, sous-menu
-   5.  Fil d'Ariane, tags, badges, boutons
-   6.  Sections communes
-   7.  Accueil : hero, étapes numérotées (counter), citation
-   8.  Cartes de jeu — DÉFI LUDIQUE (inclinées qui se redressent)
-   9.  Fiches jeu : en-tête, panneau d'infos, coches, galerie
-   10. Formulaires : filtres + contact
-   11. Ludothèque : équipe, partenaires
-   12. Contact : coordonnées, plan
-   13. 404
-   14. Pied de page
-   15. Accessibilité : mouvement réduit
-   16. Grands écrans
-   ========================================================= */
 
 
 /* ---------- 1. VARIABLES ---------- */
@@ -942,3 +925,60 @@ textarea:focus-visible {
   text-align: center;
 }
 .announce-banner sup { line-height: 0; }
+
+/* ===== Correctifs : vidéo, images de l'accueil, partenaires ===== */
+
+/*Vidéo : jamais plus large que la page */
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.video-figure video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--c-nuit);
+  border-radius: var(--radius-m);
+}
+
+/* Accueil : toutes les images de cartes au même format,
+      même celles qui n'ont pas la classe card-cover */
+.game-card > img,
+.game-card-link > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--c-peche);
+}
+
+/*Partenaires : grille de 2 × 2 comme sur la maquette */
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.partner-badge {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--c-creme);
+  border: 1px solid var(--c-peche-fonce);
+  border-radius: var(--radius-m);
+}
+.partner-badge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@media (min-width: 40em) {
+  .partners-grid { grid-template-columns: repeat(4, 1fr); }
+}

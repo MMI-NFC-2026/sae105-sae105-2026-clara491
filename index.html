@@ -6,7 +6,7 @@
   <title>Le Dé Rouge — Ludothèque associative</title>
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
-<body id="top"></body>
+<body id="top">
 
  <header class="site-header" id="site-header">
   <div class="container header-inner">
@@ -56,9 +56,9 @@
             </div>
 
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludothèque.html#page-ludotheque">La ludothèque</a></li>
             </ul>
           </li>
           <li><a id="nav-contact" href="contact.html">Contact</a></li>
@@ -217,4 +217,15 @@
     </div>
   </footer>
 </body>
+<script>
+  document.querySelectorAll(".submenu-toggle").forEach((t) => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    if (!sub) return;
+    t.addEventListener("click", () => {
+      const open = sub.hasAttribute("hidden");
+      sub.toggleAttribute("hidden", !open);
+      t.setAttribute("aria-expanded", String(open));
+    });
+  });
+</script>
 </html>

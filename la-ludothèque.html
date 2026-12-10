@@ -46,9 +46,9 @@
             </div>
 
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque">La ludothèque</a></li>
             </ul>
           </li>
             <li><a id="nav-ludo-contact" href="contact.html#page-contact">Contact</a></li>
@@ -72,13 +72,14 @@
         <p class="lead" id="resume-ludotheque">
           Ouverte en 2012, la ludothèque du Dé Rouge prête plus de 800 jeux à 350 familles adhérentes. Une association de 25 bénévoles et 2 ludothécaires.
         </p>
-        <figure class="fiche-hero-figure" id="figure-ludotheque">
-          <img
-            id="img-ludotheque-espace"
-            src="Assets/Medias/accroche.webp"
-            alt="Espace de jeu et tables de la ludothèque Le Dé Rouge width="500" height="300"
-          />
-        </figure>
+        <figure class="video-figure">
+  <video controls preload="none" playsinline width="1280" height="720" poster="Assets/medias/Soirée_jeux-poster.webp">
+    <source src="Assets/medias/Soirée_jeux.mp4" type="video/mp4" />
+    <track kind="captions" src="Assets/medias/Soirée_jeux.vtt" srclang="fr" label="Français" default />
+     <a href="Assets/medias/Soirée_jeux.mp4">Télécharger la vidéo</a>
+  </video>
+  <figcaption>Une soirée jeux au Dé Rouge — 25 s, sous-titrée. La vidéo ne démarre pas seule.</figcaption>
+</figure>
       </section>
 
       <section class="section-compact" id="notre-histoire" aria-labelledby="titre-histoire">
@@ -121,11 +122,11 @@
       <section class="section-compact" id="partenaires-ludotheque" aria-labelledby="titre-partenaires">
         <h2 id="titre-partenaires">Nos partenaires</h2>
         <ul class="partners-grid" id="liste-partenaires">
-          <li class="partner-badge" id="partenaire-tilleuls">Centre social Les Tilleuls</li>
-          <li class="partner-badge" id="partenaire-petit-pion">Éditions Petit Pion</li>
-          <li class="partner-badge" id="partenaire-fournil">Boulangerie Le Fournil</li>
-          <li class="partner-badge" id="partenaire-acacias">École des Acacias</li>
-        </ul>
+  <li class="partner-badge"><img src="Assets/medias/Les Tilleuls.webp" alt="Centre social Les Tilleuls" width="400" height="320" loading="lazy" /></li>
+  <li class="partner-badge"><img src="Assets/medias/Petit Pion.webp" alt="Éditions Petit Pion" width="400" height="320" loading="lazy" /></li>
+  <li class="partner-badge"><img src="Assets/medias/Le Fournil.webp" alt="Boulangerie Le Fournil" width="400" height="320" loading="lazy" /></li>
+  <li class="partner-badge"><img src="Assets/medias/École des Acacias.webp" alt="École des Acacias" width="400" height="320" loading="lazy" /></li>
+</ul>
       </section>
     </div>
   </main>
@@ -180,4 +181,15 @@
     });
   </script>
 </body>
+<script>
+  document.querySelectorAll(".submenu-toggle").forEach((t) => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    if (!sub) return;
+    t.addEventListener("click", () => {
+      const open = sub.hasAttribute("hidden");
+      sub.toggleAttribute("hidden", !open);
+      t.setAttribute("aria-expanded", String(open));
+    });
+  });
+</script>
 </html>

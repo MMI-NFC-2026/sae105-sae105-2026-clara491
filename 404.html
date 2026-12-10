@@ -30,8 +30,25 @@
         <nav class="site-nav" id="nav-principale-404" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-404">
             <li><a id="nav-404-accueil" href="index.html#top">Accueil</a></li>
-            <li><a id="nav-404-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
-            <li><a id="nav-404-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+             <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+              <button
+                class="submenu-toggle"
+                id="submenu-jeux-toggle-archipel"
+                type="button"
+                aria-expanded="false"
+                aria-controls="sous-menu-jeux-archipel"
+                aria-label="Afficher les pages liées aux jeux"
+              >
+                ▾
+              </button>
+            </div>
+
+            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel" aria-current="page">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne" aria-current="page">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludothèque.html#page-ludotheque" aria-current="page">La ludothèque</a></li>
+            </ul>
+          </li>
             <li><a id="nav-404-contact" href="contact.html#page-contact">Contact</a></li>
             <li><a id="nav-404-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
           </ul>
@@ -115,4 +132,15 @@
     });
   </script>
 </body>
+<script>
+  document.querySelectorAll(".submenu-toggle").forEach((t) => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    if (!sub) return;
+    t.addEventListener("click", () => {
+      const open = sub.hasAttribute("hidden");
+      sub.toggleAttribute("hidden", !open);
+      t.setAttribute("aria-expanded", String(open));
+    });
+  });
+</script>
 </html>
