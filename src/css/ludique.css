@@ -788,10 +788,7 @@ textarea:focus-visible {
 }
 
 
-/* ---------- 15. ACCESSIBILITÉ : MOUVEMENT RÉDUIT ----------
-   Piège du défi Ludique : cartes penchées + animations.
-   Pour les personnes sensibles au mouvement, on coupe
-   les transitions et on remet tout droit.                 */
+/* ---------- 15. ACCESSIBILITÉ : MOUVEMENT RÉDUIT ----------*/
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,

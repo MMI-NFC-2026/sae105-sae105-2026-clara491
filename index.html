@@ -6,7 +6,7 @@
   <title>Le Dé Rouge — Ludothèque associative</title>
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
-<body>
+<body id="top"></body>
 
  <header class="site-header" id="site-header">
   <div class="container header-inner">
@@ -39,8 +39,7 @@
 
       <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
         <ul class="nav-list" id="liste-nav-principale">
-        <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
-          <li><a id="nav-jeux" href="jeux.html">Les jeux</a></li>
+        <li><a id="nav-accueil" href="index.html#top" aria-current="page">Accueil</a></li>
          <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
             <div class="nav-parent-row">
               <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
@@ -102,7 +101,7 @@
         </p>
         <a class="btn btn-primary" href="#coups-de-coeur">Parcourir les jeux →</a>
         <figure class="hero-figure">
-          <img src="assets/medias/item-1-lanterne.webp" alt="Joueurs réunis autour d'une table de jeux de société" width="500" height="300"/>
+          <img src="Assets/medias/accroche.webp" alt="Joueurs réunis autour d'une table de jeux de société" width="500" height="300"/>
         </figure>
       </div>
     </section>
@@ -117,34 +116,31 @@
 
         <ul class="cards-list">
           <li class="game-card">
-              <img src="Assets/medias/accroche.webp" alt="Partie du jeu Lanterne sur la table" width="300" height="200" />
+              <img src="Assets/medias/item-1-lanterne.webp" alt="Partie du jeu Lanterne sur la table" width="300" height="200" />
               <p><span class="tag">Coopératif</span></p>
               <h3>Lanterne</h3>
               <p>2 à 5 joueurs · dès 8 ans</p>
               <p>45 min</p>
-            </a>
           </li>
 
           <li class="game-card">
-              <img src="Assets/medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" width="300" height="200" />
+              <img src="Assets/Medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" width="300" height="200" />
               <p><span class="tag">Famille</span></p>
               <h3>Les Petits Bâtisseurs</h3>
               <p>2 à 4 joueurs · dès 6 ans</p>
               <p>30 min</p>
-            </a>
           </li>
 
           <li class="game-card">       
-              <img src="Assets/medias/item-4-archipel.webp" alt="Plateau du jeu Archipel" width="300" height="200" />
+              <img src="Assets/Medias/item-4-archipel.webp" alt="Plateau du jeu Archipel" width="300" height="200" />
               <p><span class="tag">Stratégie</span></p>
               <h3>Archipel</h3>
               <p>2 à 4 joueurs · dès 12 ans</p>
               <p>1 h 30</p>
-            </a>
           </li>
         </ul>
 
-        <a class="btn btn-outline" href="#catalogue">Tous les jeux sélectionnés →</a>
+        <a class="btn btn-outline" href="jeux.html">Tous les jeux sélectionnés →</a>
       </div>
     </section>
 
@@ -186,7 +182,7 @@
         <p>
           De 19 h à 22 h, la ludothèque ouvre ses tables à tous, adhérents ou non. Entrée libre ; on apporte un gâteau si on veut.
         </p>
-        <a class="btn btn-primary" href="#footer-contact">Réserver une table →</a>
+        <a class="btn btn-primary" href="contact.html#formulaire-contact">Réserver une table →</a>
       </div>
     </section>
   </main>
@@ -194,13 +190,13 @@
   <footer id="footer-contact" class="site-footer">
     <div class="container">
       <p class="footer-brand">
-        <span class="brand-icon" aria-hidden="true"></span>
+       <img class="icon icon-logo icon-invert" src="Assets/Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" /> 
         <strong>Le Dé Rouge</strong>
       </p>
       <p class="footer-role">Ludothèque associative</p>
       <address class="footer-address">
         7 place des Halles, 25400 Audincourt<br />
-        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+        mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h · dimanche 14 h – 18 h
       </address>
       <ul class="footer-contact-list">
         <li><a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></li>
@@ -208,10 +204,10 @@
       </ul>
       <hr class="footer-sep" />
       <ul class="footer-links">
-        <li><a href="#coups-de-coeur">Les jeux</a></li>
-        <li><a href="#comment-ca-marche">La ludothèque</a></li>
-        <li><a href="#footer-contact">Contact</a></li>
-        <li><a href="#mentions-legales">Mentions légales</a></li>
+        <li><a href="jeux.html">Les jeux</a></li>
+        <li><a href="la-ludothèque.html">La ludothèque</a></li>
+        <li><a href="contact.html#footer-contact">Contact</a></li>
+        <li><a href="mentions-legales.html#mentions-legales">Mentions légales</a></li>
       </ul>
       <p id="mentions-legales" class="footer-legal">
         © 2027 Le Dé Rouge — association loi 1901

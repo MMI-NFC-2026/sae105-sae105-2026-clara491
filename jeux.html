@@ -42,7 +42,7 @@
             <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
            <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
             <div class="nav-parent-row">
-              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux" aria-current="page">Les jeux</a>
               <button
                 class="submenu-toggle"
                 id="submenu-jeux-toggle-archipel"
@@ -56,9 +56,9 @@
             </div>
 
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque">La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-archipel" href="fiche-archipel.html#fiche-archipel" aria-current="page">Archipel</a></li>
+              <li><a id="nav-archipel-sous-lanterne" href="fiche-lanterne.html#fiche-lanterne" aria-current="page">Lanterne</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="ludotheque.html#page-ludotheque" aria-current="page">La ludothèque</a></li>
             </ul>
           </li>
             <li><a id="nav-contact" href="contact.html">Contact</a></li>
@@ -105,7 +105,7 @@
         <li class="game-card" id="carte-catalogue-lanterne">
 
             <img class="card-cover" src="Assets/Medias/item-1-lanterne.webp" alt="Partie du jeu Lanterne autour de la table" width="500" height="300" />
-            <p>Coopératif</p>
+            <p><span class="tag">Coopératif</span></p>
             <h3>Lanterne</h3>
             <p class="card-meta">
               <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
@@ -115,12 +115,11 @@
               <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>45 min</span>
             </p>
-          </a>
         </li>
 
         <li class="game-card" id="carte-catalogue-mots-en-fuite">
             <img class="card-cover" src="Assets/Medias/item-2-mots-en-fuite.webp" alt="Cartes du jeu Mots en fuite" width="500" height="300" />
-            <p>Ambiance</p>
+            <p><span class="tag">Ambiance</span></p>
             <h3>Mots en fuite</h3>
             <p class="card-meta">
               <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
@@ -130,12 +129,11 @@
               <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>20 min</span>
             </p>
-          </a>
         </li>
 
         <li class="game-card" id="carte-catalogue-batisseurs">
             <img class="card-cover" src="Assets/Medias/item-3-les-petits-batisseurs.webp" alt="Pièces colorées du jeu Les Petits Bâtisseurs" width="500" height="300" />
-            <p>Famille</p>
+            <p><span class="tag">Famille</span></p>
             <h3>Les Petits Bâtisseurs</h3>
             <p class="card-meta">
               <img class="icon icon-inline" src="Assets/Icones/icône_groupe.svg" alt="" aria-hidden="true" />
@@ -145,7 +143,6 @@
               <img class="icon icon-inline" src="Assets/Icones/icône_horloge.svg" alt="" aria-hidden="true" />
               <span>30 min</span>
             </p>
-          </a>
         </li>
       </ul>
     </div>
@@ -154,24 +151,24 @@
   <footer class="site-footer" id="footer-contact">
     <div class="container">
       <p class="footer-brand" id="footer-brand">
-        <img class="icon icon-logo icon-invert" src="Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
+        <img class="icon icon-logo icon-invert" src="Assets/Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
         <strong>Le Dé Rouge</strong>
       </p>
       <p class="footer-role" id="footer-role">Ludothèque associative</p>
       <address class="footer-address" id="footer-adresse">
         7 place des Halles, 25400 Audincourt<br />
-        mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h
+        mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h · dimanche 14 h – 18 h
       </address>
       <ul class="footer-contact-list" id="footer-contacts">
         <li>
           <a id="lien-email" href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a id="lien-telephone" href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>
@@ -179,9 +176,9 @@
       <hr class="footer-sep" />
       <ul class="footer-links" id="footer-liens">
         <li><a id="footer-lien-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
-        <li><a id="footer-lien-ludotheque" href="la-ludotheque.html#comment-ca-marche">La ludothèque</a></li>
+        <li><a id="footer-lien-ludotheque" href="la-ludothèque.html">La ludothèque</a></li>
         <li><a id="footer-lien-contact" href="contact.html">Contact</a></li>
-        <li><a id="footer-lien-mentions" href="#mentions-legales">Mentions légales</a></li>
+        <li><a id="footer-lien-mentions" href="mentions-legales.html">Mentions légales</a></li>
       </ul>
       <p class="footer-legal" id="mentions-legales">
         © 2027 Le Dé Rouge — association loi 1901
