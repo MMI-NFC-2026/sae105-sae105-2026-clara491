@@ -6,17 +6,6 @@
   <title>Lanterne — Le Dé Rouge</title>
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
-<script>
-  document.querySelectorAll(".submenu-toggle").forEach((t) => {
-    const sub = document.getElementById(t.getAttribute("aria-controls"));
-    if (!sub) return;
-    t.addEventListener("click", () => {
-      const open = sub.hasAttribute("hidden");
-      sub.toggleAttribute("hidden", !open);
-      t.setAttribute("aria-expanded", String(open));
-    });
-  });
-</script>
 <body id="top-fiche">
 
   <header class="site-header" id="site-header">
@@ -98,11 +87,9 @@
         </p>
 
         <figure class="fiche-hero-figure" id="figure-lanterne">
-          <img
-            id="img-lanterne-principale"
-            src="Assets/Medias/item-1-lanterne.webp"
-            alt="Une partie de Lanterne autour de la table"
-          />
+         <a class="lightbox-link" href="Assets/medias/item-1-lanterne.webp">
+  <img id="img-lanterne-principale" src="Assets/medias/item-1-lanterne.webp" alt="Une partie de Lanterne autour de la table" width="500" height="300" />
+</a>
           <figcaption id="legende-lanterne">
             Une partie de Lanterne : autour de la table, personne ne joue contre personne.
           </figcaption>
@@ -177,14 +164,15 @@
         <h2 id="titre-en-images">En images</h2>
         <div class="carousel" aria-roledescription="carrousel" aria-label="Photos du jeu">
   <ul class="carousel-track">
-    <li class="carousel-slide" id="lanterne-slide-1" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">
-      <img src="Assets/medias/fiche-1-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Lanterne" width="600" height="450" loading="lazy" />
+    <li class="carousel-slide" id="lanterne-slide-1" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
+      <a class="lightbox-link" href="Assets/medias/fiche-1-galerie-1.webp">
+  <img src="Assets/medias/fiche-1-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Lanterne" width="600" height="450" loading="lazy" />
+</a>
     </li>
-    <li class="carousel-slide" id="lanterne-slide-2" role="group" aria-roledescription="diapositive" aria-label="2 sur 3">
-      <img src="Assets/medias/fiche-1-galerie-2.webp" alt="Détail des dés et pions colorés du jeu" width="600" height="450" loading="lazy" />
-    </li>
-    <li class="carousel-slide" id="lanterne-slide-3" role="group" aria-roledescription="diapositive" aria-label="3 sur 3">
-      <img src="Assets/medias/item-1-lanterne.webp" alt="Une partie de Lanterne autour de la table" width="600" height="450" loading="lazy" />
+    <li class="carousel-slide" id="lanterne-slide-2" role="group" aria-roledescription="diapositive" aria-label="2 sur 2">
+      <a class="lightbox-link" href="Assets/medias/fiche-1-galerie-2.webp">
+  <img src="Assets/medias/fiche-1-galerie-2.webp" alt="Détail des dés et pions colorés du jeu" width="600" height="450" loading="lazy" />
+</a>
     </li>
   </ul>
   <button class="carousel-btn carousel-prev" type="button" aria-label="Photo précédente">‹</button>
@@ -192,7 +180,6 @@
   <ul class="carousel-dots">
     <li><a href="#lanterne-slide-1" aria-current="true"><span class="visually-hidden">Photo 1</span></a></li>
     <li><a href="#lanterne-slide-2"><span class="visually-hidden">Photo 2</span></a></li>
-    <li><a href="#lanterne-slide-3"><span class="visually-hidden">Photo 3</span></a></li>
   </ul>
 </div>
       </section>
@@ -251,7 +238,7 @@
       <hr class="footer-sep" />
       <ul class="footer-links" id="footer-liens">
         <li><a id="footer-lien-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
-        <li><a id="footer-lien-ludotheque" href="la-ludothèque.html">La ludothèque</a></li>
+        <li><a id="footer-lien-ludotheque" href="la-ludotheque.html">La ludothèque</a></li>
         <li><a id="footer-lien-contact" href="contact.html#footer-contact">Contact</a></li>
         <li><a id="footer-lien-mentions" href="mentions-legales.html">Mentions légales</a></li>
       </ul>
@@ -260,59 +247,33 @@
       </p>
     </div>
   </footer>
-
+  
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.getElementById("menu-toggle");
-      const nav = document.getElementById("nav-principale");
-      if (!btn || !nav) return;
-
-      btn.addEventListener("click", () => {
-        const willOpen = nav.hasAttribute("hidden");
-        if (willOpen) {
-          nav.removeAttribute("hidden");
-          btn.setAttribute("aria-expanded", "true");
-          btn.setAttribute("aria-label", "Fermer le menu");
-        } else {
-          nav.setAttribute("hidden", "");
-          btn.setAttribute("aria-expanded", "false");
-          btn.setAttribute("aria-label", "Ouvrir le menu");
-        }
+      // Menu principal
+      const btn = document.querySelector(".menu-btn");
+      const nav = document.querySelector(".site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", () => {
+          const open = nav.hasAttribute("hidden");
+          nav.toggleAttribute("hidden", !open);
+          btn.setAttribute("aria-expanded", String(open));
+          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+        });
+      }
+      // Sous-menu « Les jeux »
+      document.querySelectorAll(".submenu-toggle").forEach((t) => {
+        const sub = document.getElementById(t.getAttribute("aria-controls"));
+        if (!sub) return;
+        t.addEventListener("click", () => {
+          const open = sub.hasAttribute("hidden");
+          sub.toggleAttribute("hidden", !open);
+          t.setAttribute("aria-expanded", String(open));
+        });
       });
     });
   </script>
-  <script>
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const track = carousel.querySelector(".carousel-track");
-    const slides = [...track.children];
-    const prev = carousel.querySelector(".carousel-prev");
-    const next = carousel.querySelector(".carousel-next");
-    const dots = [...carousel.querySelectorAll(".carousel-dots a")];
-    const current = () => Math.round(track.scrollLeft / track.clientWidth);
-    const goTo = (i) => track.scrollTo({ left: i * track.clientWidth });
-    const update = () => {
-      const i = current();
-      prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
-      dots.forEach((d, n) => d.toggleAttribute("aria-current", n === i));
-    };
-    prev.addEventListener("click", () => goTo(current() - 1));
-    next.addEventListener("click", () => goTo(current() + 1));
-    dots.forEach((d, n) => d.addEventListener("click", (e) => { e.preventDefault(); goTo(n); }));
-    track.addEventListener("scroll", () => requestAnimationFrame(update));
-    update();
-  });
-</script>
-</body>
-<script>
-  document.querySelectorAll(".submenu-toggle").forEach((t) => {
-    const sub = document.getElementById(t.getAttribute("aria-controls"));
-    if (!sub) return;
-    t.addEventListener("click", () => {
-      const open = sub.hasAttribute("hidden");
-      sub.toggleAttribute("hidden", !open);
-      t.setAttribute("aria-expanded", String(open));
-    });
-  });
-</script>
+  <script src="src/js/carousel.js"></script>
+  <script src="src/js/lightbox.js"></script>
+  </body>
 </html>

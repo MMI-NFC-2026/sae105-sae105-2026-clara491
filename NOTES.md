@@ -10,7 +10,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 10/12 - Correction. 
 ## Le CSS
 09/12 - Prise de retard sur le html et pas encore de css.
-10/12 - Mise en place du code css + caroussel.
+10/12 - Mise en place du code css + caroussel.(Encore probleme a regler coter font)
 ## Le défi de ma charte
 
 ## L’accessibilité

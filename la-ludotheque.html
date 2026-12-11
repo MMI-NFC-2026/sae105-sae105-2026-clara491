@@ -166,30 +166,30 @@
       <p class="footer-legal" id="mentions-ludotheque">© 2027 Le Dé Rouge — association loi 1901</p>
     </div>
   </footer>
-
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.getElementById("menu-toggle-ludotheque");
-      const nav = document.getElementById("nav-principale-ludotheque");
-      if (!btn || !nav) return;
-      btn.addEventListener("click", () => {
-        const willOpen = nav.hasAttribute("hidden");
-        nav.toggleAttribute("hidden", !willOpen);
-        btn.setAttribute("aria-expanded", String(willOpen));
-        btn.setAttribute("aria-label", willOpen ? "Fermer le menu" : "Ouvrir le menu");
+      // Menu principal
+      const btn = document.querySelector(".menu-btn");
+      const nav = document.querySelector(".site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", () => {
+          const open = nav.hasAttribute("hidden");
+          nav.toggleAttribute("hidden", !open);
+          btn.setAttribute("aria-expanded", String(open));
+          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+        });
+      }
+      // Sous-menu « Les jeux »
+      document.querySelectorAll(".submenu-toggle").forEach((t) => {
+        const sub = document.getElementById(t.getAttribute("aria-controls"));
+        if (!sub) return;
+        t.addEventListener("click", () => {
+          const open = sub.hasAttribute("hidden");
+          sub.toggleAttribute("hidden", !open);
+          t.setAttribute("aria-expanded", String(open));
+        });
       });
     });
   </script>
 </body>
-<script>
-  document.querySelectorAll(".submenu-toggle").forEach((t) => {
-    const sub = document.getElementById(t.getAttribute("aria-controls"));
-    if (!sub) return;
-    t.addEventListener("click", () => {
-      const open = sub.hasAttribute("hidden");
-      sub.toggleAttribute("hidden", !open);
-      t.setAttribute("aria-expanded", String(open));
-    });
-  });
-</script>
 </html>

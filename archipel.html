@@ -49,7 +49,7 @@
             <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
               <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel" aria-current="page">Archipel</a></li>
               <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne" >Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="la-ludothèque.html#page-ludotheque" >La ludothèque</a></li>
+              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque" >La ludothèque</a></li>
             </ul>
           </li>
             <li><a id="nav-archipel-contact" href="contact.html#page-contact">Contact</a></li>
@@ -78,12 +78,9 @@
         </p>
 
         <figure class="fiche-hero-figure" id="figure-archipel">
-          <img
-            id="img-archipel-principale"
-            src="Assets/Medias/item-4-archipel.webp"
-            alt="Plateau et éléments du jeu de société Archipel"
-            width="500" height="300"
-          />
+          <a class="lightbox-link" href="Assets/medias/item-4-archipel.webp">
+  <img id="img-archipel-principale" src="Assets/medias/item-4-archipel.webp" alt="Plateau et éléments du jeu de société Archipel" width="500" height="300" />
+</a>
           <figcaption id="legende-archipel">
             Une partie autour de la table : exploration, commerce et stratégie.
           </figcaption>
@@ -154,24 +151,24 @@
 
         <div class="carousel" aria-roledescription="carrousel" aria-label="Photos du jeu">
   <ul class="carousel-track">
-    <li class="carousel-slide" id="archipel-slide-1" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">
-      <img src="Assets/medias/fiche-2-galerie-1.webp" alt="Détail des composants et cartes d'Archipel" width="600" height="450" loading="lazy" />
+    <li class="carousel-slide" id="archipel-slide-1" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
+      <a class="lightbox-link" href="Assets/medias/fiche-2-galerie-1.webp">
+  <img src="Assets/medias/fiche-2-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Archipel" width="600" height="450" loading="lazy" />
+</a>
     </li>
-    <li class="carousel-slide" id="archipel-slide-2" role="group" aria-roledescription="diapositive" aria-label="2 sur 3">
-      <img src="Assets/medias/fiche-2-galerie-2.webp" alt="Pièces en bois empilées pendant une partie" width="600" height="450" loading="lazy" />
-    </li>
-    <li class="carousel-slide" id="archipel-slide-3" role="group" aria-roledescription="diapositive" aria-label="3 sur 3">
-      <img src="Assets/medias/item-4-archipel.webp" alt="Carte maritime du jeu Archipel parcourue de routes" width="600" height="450" loading="lazy" />
-    </li>
+    <li class="carousel-slide" id="archipel-slide-2" role="group" aria-roledescription="diapositive" aria-label="2 sur 2">
+      <a class="lightbox-link" href="Assets/medias/fiche-2-galerie-2.webp">
+  <img src="Assets/medias/fiche-2-galerie-2.webp" alt="Pièces en bois empilées pendant une partie" width="600" height="450" loading="lazy" />
+</a>
+  </li>
   </ul>
   <button class="carousel-btn carousel-prev" type="button" aria-label="Photo précédente">‹</button>
   <button class="carousel-btn carousel-next" type="button" aria-label="Photo suivante">›</button>
   <ul class="carousel-dots">
     <li><a href="#archipel-slide-1" aria-current="true"><span class="visually-hidden">Photo 1</span></a></li>
     <li><a href="#archipel-slide-2"><span class="visually-hidden">Photo 2</span></a></li>
-    <li><a href="#archipel-slide-3"><span class="visually-hidden">Photo 3</span></a></li>
-  </ul>
-</div>
+</ul>
+  </div>
       </section>
 
       <section class="section-compact" id="autre-jeu-archipel" aria-labelledby="titre-autre-jeu-archipel">
@@ -235,52 +232,33 @@
       <p class="footer-legal" id="mentions-archipel">© 2027 Le Dé Rouge — association loi 1901</p>
     </div>
   </footer>
-
+  
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.getElementById("menu-toggle-archipel");
-      const nav = document.getElementById("nav-principale-archipel");
-      if (!btn || !nav) return;
-      btn.addEventListener("click", () => {
-        const willOpen = nav.hasAttribute("hidden");
-        nav.toggleAttribute("hidden", !willOpen);
-        btn.setAttribute("aria-expanded", String(willOpen));
-        btn.setAttribute("aria-label", willOpen ? "Fermer le menu" : "Ouvrir le menu");
+      // Menu principal
+      const btn = document.querySelector(".menu-btn");
+      const nav = document.querySelector(".site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", () => {
+          const open = nav.hasAttribute("hidden");
+          nav.toggleAttribute("hidden", !open);
+          btn.setAttribute("aria-expanded", String(open));
+          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+        });
+      }
+      // Sous-menu « Les jeux »
+      document.querySelectorAll(".submenu-toggle").forEach((t) => {
+        const sub = document.getElementById(t.getAttribute("aria-controls"));
+        if (!sub) return;
+        t.addEventListener("click", () => {
+          const open = sub.hasAttribute("hidden");
+          sub.toggleAttribute("hidden", !open);
+          t.setAttribute("aria-expanded", String(open));
+        });
       });
     });
   </script>
-  <script>
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const track = carousel.querySelector(".carousel-track");
-    const slides = [...track.children];
-    const prev = carousel.querySelector(".carousel-prev");
-    const next = carousel.querySelector(".carousel-next");
-    const dots = [...carousel.querySelectorAll(".carousel-dots a")];
-    const current = () => Math.round(track.scrollLeft / track.clientWidth);
-    const goTo = (i) => track.scrollTo({ left: i * track.clientWidth });
-    const update = () => {
-      const i = current();
-      prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
-      dots.forEach((d, n) => d.toggleAttribute("aria-current", n === i));
-    };
-    prev.addEventListener("click", () => goTo(current() - 1));
-    next.addEventListener("click", () => goTo(current() + 1));
-    dots.forEach((d, n) => d.addEventListener("click", (e) => { e.preventDefault(); goTo(n); }));
-    track.addEventListener("scroll", () => requestAnimationFrame(update));
-    update();
-  });
-</script>
-</body>
-<script>
-  document.querySelectorAll(".submenu-toggle").forEach((t) => {
-    const sub = document.getElementById(t.getAttribute("aria-controls"));
-    if (!sub) return;
-    t.addEventListener("click", () => {
-      const open = sub.hasAttribute("hidden");
-      sub.toggleAttribute("hidden", !open);
-      t.setAttribute("aria-expanded", String(open));
-    });
-  });
-</script>
+  <script src="src/js/carousel.js"></script>
+  <script src="src/js/lightbox.js"></script>
+  </body>
 </html>
