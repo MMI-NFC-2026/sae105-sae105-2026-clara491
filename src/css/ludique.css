@@ -1,8 +1,29 @@
-/* =========================================================
-   LE DÉ ROUGE — Ludothèque associative
-   Charte « Ludique » · Grandstander + Lexend · mobile first
-   ---------------------------------------------------------
 
+/* ---------- 0. POLICES (woff2 hébergées sur le site) ---------- */
+@font-face {
+  font-family: "Grandstander";
+  src: url("../../Assets/Font/grandstander-v20-latin (1)/grandstander-v20-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Grandstander";
+  src: url("../../Assets/Font/grandstander-v20-latin (1)/grandstander-v20-latin-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("../../Assets/Font/lexend-v26-latin/lexend-v26-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("../../Assets/Font/lexend-v26-latin/lexend-v26-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* ---------- 1. VARIABLES ---------- */
 :root {
@@ -22,9 +43,9 @@
   --c-violet: #6a2bd9;
   --c-violet-fonce: #5420b3;  /* survol, dérivé du violet */
 
-  /* Polices */
-  --f-titre: "Grandstander", "Comic Sans MS", system-ui, sans-serif;
-  --f-texte: "Lexend", "Segoe UI", system-ui, sans-serif;
+ /* Polices */
+--f-titre: "Grandstander", sans-serif;
+--f-texte: "Lexend", sans-serif;
 
   /* Échelle typo (Frame 2) */
   --fs-h1: 2.625rem;     /* 42 · ExtraBold · 105 % · -2 %   */
@@ -95,6 +116,7 @@ h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.20; letter-spacin
 h4 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.25; }
 
 p { margin: 0 0 var(--sp-4); }
+strong, b { font-weight: 700; }
 
 img { display: block; max-width: 100%; height: auto; }
 
@@ -297,7 +319,7 @@ body:has(.menu-btn[aria-expanded="true"]) { overflow: hidden; }
 .badge {
   display: inline-block;
   padding: 0.2rem 0.65rem;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-label);
   background: var(--c-jaune);
   color: var(--c-texte);
   border-radius: var(--radius-pill);
@@ -311,7 +333,7 @@ body:has(.menu-btn[aria-expanded="true"]) { overflow: hidden; }
   gap: var(--sp-2);
   min-height: 44px;
   padding: var(--sp-2) var(--sp-5);
-  font: 700 var(--fs-s) / 1.2 var(--f-texte);
+    font: 700 var(--fs-m) / 1.2 var(--f-texte);
   text-decoration: none;
   border: 2px solid var(--c-nuit);
   border-radius: var(--radius-pill);
