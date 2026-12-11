@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Erreur 404 — Le Dé Rouge</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&amp;family=Lexend:wght@400;700&amp;display=swap" />
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
+
 <body id="top-404">
 
   <header class="site-header" id="site-header-404">
@@ -19,41 +18,30 @@
       </a>
 
       <div class="menu-wrapper" id="menu-wrapper-404">
-        <button
-          class="menu-btn"
-          id="menu-toggle-404"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nav-principale-404"
-          aria-label="Ouvrir le menu"
-        >
+        <button class="menu-btn" id="menu-toggle-404" type="button" aria-expanded="false"
+          aria-controls="nav-principale-404" aria-label="Ouvrir le menu">
           <img class="icon icon-menu" src="Assets/Icones/icône_menu.svg" alt="" aria-hidden="true" />
         </button>
 
         <nav class="site-nav" id="nav-principale-404" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-404">
             <li><a id="nav-404-accueil" href="index.html#top">Accueil</a></li>
-                         <li class="nav-item-has-sub">
+            <li class="nav-item-has-sub">
               <div class="nav-parent-row">
                 <a id="nav-archipel-jeux" href="jeux.html">Les jeux</a>
-              <button
-                class="submenu-toggle"
-                id="submenu-jeux-toggle-archipel"
-                type="button"
-                aria-expanded="false"
-                aria-controls="sous-menu-jeux-archipel"
-                aria-label="Afficher les pages liées aux jeux"
-              >
-                ▾
-              </button>
-            </div>
+                <button class="submenu-toggle" id="submenu-jeux-toggle-archipel" type="button" aria-expanded="false"
+                  aria-controls="sous-menu-jeux-archipel" aria-label="Afficher les pages liées aux jeux">
+                  ▾
+                </button>
+              </div>
 
-            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque">La ludothèque</a></li>
-            </ul>
-          </li>
+              <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+                <li><a id="nav-archipel-sous-archipel" href="archipel.html">Archipel</a></li>
+                <li><a id="nav-archipel-sous-lanterne" href="lanterne.html">Lanterne</a></li>
+                <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html">La ludothèque</a>
+                </li>
+              </ul>
+            </li>
             <li><a id="nav-404-contact" href="contact.html#page-contact">Contact</a></li>
             <li><a id="nav-404-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
           </ul>
@@ -101,13 +89,15 @@
       <ul class="footer-contact-list">
         <li>
           <a href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt=""
+              aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt=""
+              aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>
@@ -123,29 +113,5 @@
     </div>
   </footer>
 </body>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Menu principal
-      const btn = document.querySelector(".menu-btn");
-      const nav = document.querySelector(".site-nav");
-      if (btn && nav) {
-        btn.addEventListener("click", () => {
-          const open = nav.hasAttribute("hidden");
-          nav.toggleAttribute("hidden", !open);
-          btn.setAttribute("aria-expanded", String(open));
-          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-        });
-      }
-      // Sous-menu « Les jeux »
-      document.querySelectorAll(".submenu-toggle").forEach((t) => {
-        const sub = document.getElementById(t.getAttribute("aria-controls"));
-        if (!sub) return;
-        t.addEventListener("click", () => {
-          const open = sub.hasAttribute("hidden");
-          sub.toggleAttribute("hidden", !open);
-          t.setAttribute("aria-expanded", String(open));
-        });
-      });
-    });
-  </script>
+<script src="src/js/menu.js"></script>
 </html>

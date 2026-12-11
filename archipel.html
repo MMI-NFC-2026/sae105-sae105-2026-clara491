@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,43 +18,33 @@
       </a>
 
       <div class="menu-wrapper" id="menu-wrapper-archipel">
-        <button
-          class="menu-btn"
-          id="menu-toggle-archipel"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nav-principale-archipel"
-          aria-label="Ouvrir le menu"
-        >
+        <button class="menu-btn" id="menu-toggle-archipel" type="button" aria-expanded="false"
+          aria-controls="nav-principale-archipel" aria-label="Ouvrir le menu">
           <img class="icon icon-menu" src="Assets/Icones/icône_menu.svg" alt="" aria-hidden="true" />
         </button>
 
         <nav class="site-nav" id="nav-principale-archipel" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-archipel">
             <li><a id="nav-archipel-accueil" href="index.html#top">Accueil</a></li>
-           <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
-            <div class="nav-parent-row">
-              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
-              <button
-                class="submenu-toggle"
-                id="submenu-jeux-toggle-archipel"
-                type="button"
-                aria-expanded="false"
-                aria-controls="sous-menu-jeux-archipel"
-                aria-label="Afficher les pages liées aux jeux"
-              >
-                ▾
-              </button>
-            </div>
+            <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
+              <div class="nav-parent-row">
+                <a id="nav-archipel-jeux" href="jeux.html">Les jeux</a>
+                <button class="submenu-toggle" id="submenu-jeux-toggle-archipel" type="button" aria-expanded="false"
+                  aria-controls="sous-menu-jeux-archipel" aria-label="Afficher les pages liées aux jeux">
+                  ▾
+                </button>
+              </div>
 
-            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel" aria-current="page">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne" >Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque" >La ludothèque</a></li>
-            </ul>
-          </li>
-            <li><a id="nav-archipel-contact" href="contact.html#page-contact">Contact</a></li>
-            <li><a id="nav-archipel-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+              <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+                <li><a id="nav-archipel-sous-archipel" href="archipel.html"
+                    aria-current="page">Archipel</a></li>
+                <li><a id="nav-archipel-sous-lanterne" href="lanterne.html">Lanterne</a></li>
+                <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html">La ludothèque</a>
+                </li>
+              </ul>
+            </li>
+            <li><a id="nav-archipel-contact" href="contact.html">Contact</a></li>
+            <li><a id="nav-archipel-mentions" href="mentions-legales.html">Mentions légales</a></li>
           </ul>
         </nav>
       </div>
@@ -63,9 +54,9 @@
   <main id="fiche-archipel">
     <div class="container">
       <nav class="breadcrumb" id="fil-ariane-archipel" aria-label="Fil d'Ariane">
-        <a id="ariane-archipel-accueil" href="index.html#top">Accueil</a>
+        <a id="ariane-archipel-accueil" href="index.html">Accueil</a>
         <span aria-hidden="true">/</span>
-        <a id="ariane-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+        <a id="ariane-archipel-jeux" href="jeux.html">Les jeux</a>
         <span aria-hidden="true">/</span>
         <span id="ariane-archipel-courant" aria-current="page">Archipel</span>
       </nav>
@@ -74,13 +65,15 @@
         <span class="tag" id="type-archipel">Stratégie</span>
         <h1 id="titre-archipel">Archipel</h1>
         <p class="lead" id="resume-archipel">
-          Explorer des îles, tracer des routes commerciales, négocier avec ses voisins : un jeu de stratégie long et riche, pour les soirées où l’on a le temps.
+          Explorer des îles, tracer des routes commerciales, négocier avec ses voisins : un jeu de stratégie long et
+          riche, pour les soirées où l’on a le temps.
         </p>
 
         <figure class="fiche-hero-figure" id="figure-archipel">
           <a class="lightbox-link" href="Assets/medias/item-4-archipel.webp">
-  <img id="img-archipel-principale" src="Assets/medias/item-4-archipel.webp" alt="Plateau et éléments du jeu de société Archipel" width="500" height="300" />
-</a>
+            <img id="img-archipel-principale" src="Assets/medias/item-4-archipel.webp"
+              alt="Plateau et éléments du jeu de société Archipel" width="500" height="300" />
+          </a>
           <figcaption id="legende-archipel">
             Une partie autour de la table : exploration, commerce et stratégie.
           </figcaption>
@@ -150,37 +143,37 @@
         <h2 id="titre-images-archipel">En images</h2>
 
         <div class="carousel" aria-roledescription="carrousel" aria-label="Photos du jeu">
-  <ul class="carousel-track">
-    <li class="carousel-slide" id="archipel-slide-1" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
-      <a class="lightbox-link" href="Assets/medias/fiche-2-galerie-1.webp">
-  <img src="Assets/medias/fiche-2-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Archipel" width="600" height="450" loading="lazy" />
-</a>
-    </li>
-    <li class="carousel-slide" id="archipel-slide-2" role="group" aria-roledescription="diapositive" aria-label="2 sur 2">
-      <a class="lightbox-link" href="Assets/medias/fiche-2-galerie-2.webp">
-  <img src="Assets/medias/fiche-2-galerie-2.webp" alt="Pièces en bois empilées pendant une partie" width="600" height="450" loading="lazy" />
-</a>
-  </li>
-  </ul>
-  <button class="carousel-btn carousel-prev" type="button" aria-label="Photo précédente">‹</button>
-  <button class="carousel-btn carousel-next" type="button" aria-label="Photo suivante">›</button>
-  <ul class="carousel-dots">
-    <li><a href="#archipel-slide-1" aria-current="true"><span class="visually-hidden">Photo 1</span></a></li>
-    <li><a href="#archipel-slide-2"><span class="visually-hidden">Photo 2</span></a></li>
-</ul>
-  </div>
+          <ul class="carousel-track">
+            <li class="carousel-slide" id="archipel-slide-1" role="group" aria-roledescription="diapositive"
+              aria-label="1 sur 2">
+              <a class="lightbox-link" href="Assets/medias/fiche-2-galerie-1.webp">
+                <img src="Assets/medias/fiche-2-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Archipel"
+                  width="600" height="450" loading="lazy" />
+              </a>
+            </li>
+            <li class="carousel-slide" id="archipel-slide-2" role="group" aria-roledescription="diapositive"
+              aria-label="2 sur 2">
+              <a class="lightbox-link" href="Assets/medias/fiche-2-galerie-2.webp">
+                <img src="Assets/medias/fiche-2-galerie-2.webp" alt="Pièces en bois empilées pendant une partie"
+                  width="600" height="450" loading="lazy" />
+              </a>
+            </li>
+          </ul>
+          <button class="carousel-btn carousel-prev" type="button" aria-label="Photo précédente">‹</button>
+          <button class="carousel-btn carousel-next" type="button" aria-label="Photo suivante">›</button>
+          <ul class="carousel-dots">
+            <li><a href="#archipel-slide-1" aria-current="true"><span class="visually-hidden">Photo 1</span></a></li>
+            <li><a href="#archipel-slide-2"><span class="visually-hidden">Photo 2</span></a></li>
+          </ul>
+        </div>
       </section>
 
       <section class="section-compact" id="autre-jeu-archipel" aria-labelledby="titre-autre-jeu-archipel">
         <h2 id="titre-autre-jeu-archipel">Un autre jeu ?</h2>
         <article class="game-card" id="carte-autre-jeu-lanterne">
           <a class="game-card-link" id="lien-autre-jeu-lanterne" href="fiche-lanterne.html#fiche-lanterne">
-            <img
-              class="card-cover"
-              id="img-autre-jeu-lanterne"
-              src="Assets/Medias/item-1-lanterne.webp"
-              alt="Partie du jeu Lanterne autour de la table"
-            />
+            <img class="card-cover" id="img-autre-jeu-lanterne" src="Assets/medias/item-1-lanterne.webp"
+              alt="Partie du jeu Lanterne autour de la table" />
             <span class="tag">Coopératif</span>
             <h3>Lanterne</h3>
             <p class="card-meta">
@@ -211,13 +204,15 @@
       <ul class="footer-contact-list">
         <li>
           <a href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt=""
+              aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt=""
+              aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>
@@ -232,57 +227,9 @@
       <p class="footer-legal" id="mentions-archipel">© 2027 Le Dé Rouge — association loi 1901</p>
     </div>
   </footer>
-  
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Menu principal
-      const btn = document.querySelector(".menu-btn");
-      const nav = document.querySelector(".site-nav");
-      if (btn && nav) {
-        btn.addEventListener("click", () => {
-          const open = nav.hasAttribute("hidden");
-          nav.toggleAttribute("hidden", !open);
-          btn.setAttribute("aria-expanded", String(open));
-          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-        });
-      }
-      // Sous-menu « Les jeux »
-      document.querySelectorAll(".submenu-toggle").forEach((t) => {
-        const sub = document.getElementById(t.getAttribute("aria-controls"));
-        if (!sub) return;
-        t.addEventListener("click", () => {
-          const open = sub.hasAttribute("hidden");
-          sub.toggleAttribute("hidden", !open);
-          t.setAttribute("aria-expanded", String(open));
-        });
-      });
-    });
-  </script>
-  <script>
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const track = carousel.querySelector(".carousel-track");
-    const slides = [...track.children];
-    const prev = carousel.querySelector(".carousel-prev");
-    const next = carousel.querySelector(".carousel-next");
-    const dots = [...carousel.querySelectorAll(".carousel-dots a")];
-
-    const current = () => Math.round(track.scrollLeft / track.clientWidth);
-    const goTo = (i) => track.scrollTo({ left: i * track.clientWidth });
-
-    const update = () => {
-      const i = current();
-      prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
-      dots.forEach((d, n) => d.toggleAttribute("aria-current", n === i));
-    };
-
-    prev.addEventListener("click", () => goTo(current() - 1));
-    next.addEventListener("click", () => goTo(current() + 1));
-    dots.forEach((d, n) => d.addEventListener("click", (e) => { e.preventDefault(); goTo(n); }));
-    track.addEventListener("scroll", () => requestAnimationFrame(update));
-    update();
-  });
-</script>
+  <script src="src/js/menu.js"></script>
   <script src="src/js/lightbox.js"></script>
-  </body>
+    <script src="src/js/carrousel.js"></script>
+</body>
+
 </html>

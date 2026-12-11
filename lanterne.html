@@ -1,68 +1,50 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lanterne — Le Dé Rouge</title>
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
+
 <body id="top-fiche">
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" id="brand-fiche" href="index.html#top">
-        <img
-          class="icon icon-logo"
-          src="Assets/Icones/icône_logo-hexagone.svg"
-          alt=""
-          aria-hidden="true"
-        />
+      <a class="brand" id="brand-fiche" href="index.html">
+        <img class="icon icon-logo" src="Assets/Icones/icône_logo-hexagone.svg" alt="" aria-hidden="true" />
         <span>Le Dé Rouge</span>
       </a>
 
       <div class="menu-wrapper" id="menu-wrapper">
-        <button
-          class="menu-btn"
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nav-principale"
-          aria-label="Ouvrir le menu"
-        >
-          <img
-            class="icon icon-menu"
-            src="Assets/Icones/icône_menu.svg"
-            alt=""
-            aria-hidden="true"
-          />
+        <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principale"
+          aria-label="Ouvrir le menu">
+          <img class="icon icon-menu" src="Assets/Icones/icône_menu.svg" alt="" aria-hidden="true" />
         </button>
 
         <nav class="site-nav" id="nav-principale" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-principale">
-            <li><a id="nav-accueil" href="index.html#top">Accueil</a></li>
+            <li><a id="nav-accueil" href="index.html">Accueil</a></li>
             <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
-            <div class="nav-parent-row">
-              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
-              <button
-                class="submenu-toggle"
-                id="submenu-jeux-toggle-archipel"
-                type="button"
-                aria-expanded="false"
-                aria-controls="sous-menu-jeux-archipel"
-                aria-label="Afficher les pages liées aux jeux"
-              >
-                ▾
-              </button>
-            </div>
+              <div class="nav-parent-row">
+                <a id="nav-archipel-jeux" href="jeux.html">Les jeux</a>
+                <button class="submenu-toggle" id="submenu-jeux-toggle-archipel" type="button" aria-expanded="false"
+                  aria-controls="sous-menu-jeux-archipel" aria-label="Afficher les pages liées aux jeux">
+                  ▾
+                </button>
+              </div>
 
-            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne" aria-current="page">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque">La ludothèque</a></li>
-            </ul>
-          </li>
-            <li><a id="nav-contact" href="contact.html#page-contact">Contact</a></li>
-            <li><a id="nav-archipel-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+              <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+                <li><a id="nav-archipel-sous-archipel" href="archipel.html">Archipel</a></li>
+                <li><a id="nav-archipel-sous-lanterne" href="lanterne.html"
+                    aria-current="page">Lanterne</a></li>
+                <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html">La ludothèque</a>
+                </li>
+              </ul>
+            </li>
+            <li><a id="nav-contact" href="contact.html">Contact</a></li>
+            <li><a id="nav-archipel-mentions" href="mentions-legales.html">Mentions légales</a></li>
           </ul>
         </nav>
       </div>
@@ -72,9 +54,9 @@
   <main id="fiche-lanterne">
     <div class="container">
       <nav class="breadcrumb" id="fil-ariane-fiche" aria-label="Fil d'Ariane">
-        <a id="ariane-accueil" href="index.html#top">Accueil</a>
+        <a id="ariane-accueil" href="index.html">Accueil</a>
         <span aria-hidden="true">/</span>
-        <a id="ariane-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
+        <a id="ariane-jeux" href="jeux.html">Les jeux</a>
         <span aria-hidden="true">/</span>
         <span id="ariane-courant" aria-current="page">Lanterne</span>
       </nav>
@@ -83,13 +65,15 @@
         <span class="tag" id="type-lanterne">Coopératif</span>
         <h1 id="titre-lanterne">Lanterne</h1>
         <p class="lead" id="resume-lanterne">
-          Une nuit de tempête, un phare éteint : ensemble, vous devez rallumer la lanterne avant que les bateaux ne s’échouent. On gagne ou on perd tous ensemble.
+          Une nuit de tempête, un phare éteint : ensemble, vous devez rallumer la lanterne avant que les bateaux ne
+          s’échouent. On gagne ou on perd tous ensemble.
         </p>
 
         <figure class="fiche-hero-figure" id="figure-lanterne">
-         <a class="lightbox-link" href="Assets/medias/item-1-lanterne.webp">
-  <img id="img-lanterne-principale" src="Assets/medias/item-1-lanterne.webp" alt="Une partie de Lanterne autour de la table" width="500" height="300" />
-</a>
+          <a class="lightbox-link" href="Assets/medias/item-1-lanterne.webp">
+            <img id="img-lanterne-principale" src="Assets/medias/item-1-lanterne.webp"
+              alt="Une partie de Lanterne autour de la table" width="500" height="300" />
+          </a>
           <figcaption id="legende-lanterne">
             Une partie de Lanterne : autour de la table, personne ne joue contre personne.
           </figcaption>
@@ -122,12 +106,7 @@
 
         <a class="btn btn-primary btn-full" id="cta-reserver-lanterne" href="contact.html#formulaire-contact">
           <span>Réserver ce jeu</span>
-          <img
-            class="icon icon-arrow icon-invert"
-            src="Assets/Icones/icône_fleche.svg"
-            alt=""
-            aria-hidden="true"
-          />
+          <img class="icon icon-arrow icon-invert" src="Assets/Icones/icône_fleche.svg" alt="" aria-hidden="true" />
         </a>
       </section>
 
@@ -163,37 +142,37 @@
       <section class="section-compact" id="en-images" aria-labelledby="titre-en-images">
         <h2 id="titre-en-images">En images</h2>
         <div class="carousel" aria-roledescription="carrousel" aria-label="Photos du jeu">
-  <ul class="carousel-track">
-    <li class="carousel-slide" id="lanterne-slide-1" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
-      <a class="lightbox-link" href="Assets/medias/fiche-1-galerie-1.webp">
-  <img src="Assets/medias/fiche-1-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Lanterne" width="600" height="450" loading="lazy" />
-</a>
-    </li>
-    <li class="carousel-slide" id="lanterne-slide-2" role="group" aria-roledescription="diapositive" aria-label="2 sur 2">
-      <a class="lightbox-link" href="Assets/medias/fiche-1-galerie-2.webp">
-  <img src="Assets/medias/fiche-1-galerie-2.webp" alt="Détail des dés et pions colorés du jeu" width="600" height="450" loading="lazy" />
-</a>
-    </li>
-  </ul>
-  <button class="carousel-btn carousel-prev" type="button" aria-label="Photo précédente">‹</button>
-  <button class="carousel-btn carousel-next" type="button" aria-label="Photo suivante">›</button>
-  <ul class="carousel-dots">
-    <li><a href="#lanterne-slide-1" aria-current="true"><span class="visually-hidden">Photo 1</span></a></li>
-    <li><a href="#lanterne-slide-2"><span class="visually-hidden">Photo 2</span></a></li>
-  </ul>
-</div>
+          <ul class="carousel-track">
+            <li class="carousel-slide" id="lanterne-slide-1" role="group" aria-roledescription="diapositive"
+              aria-label="1 sur 2">
+              <a class="lightbox-link" href="Assets/medias/fiche-1-galerie-1.webp">
+                <img src="Assets/medias/fiche-1-galerie-1.webp" alt="Joueurs échangeant pendant une partie de Lanterne"
+                  width="600" height="450" loading="lazy" />
+              </a>
+            </li>
+            <li class="carousel-slide" id="lanterne-slide-2" role="group" aria-roledescription="diapositive"
+              aria-label="2 sur 2">
+              <a class="lightbox-link" href="Assets/medias/fiche-1-galerie-2.webp">
+                <img src="Assets/medias/fiche-1-galerie-2.webp" alt="Détail des dés et pions colorés du jeu" width="600"
+                  height="450" loading="lazy" />
+              </a>
+            </li>
+          </ul>
+          <button class="carousel-btn carousel-prev" type="button" aria-label="Photo précédente">‹</button>
+          <button class="carousel-btn carousel-next" type="button" aria-label="Photo suivante">›</button>
+          <ul class="carousel-dots">
+            <li><a href="#lanterne-slide-1" aria-current="true"><span class="visually-hidden">Photo 1</span></a></li>
+            <li><a href="#lanterne-slide-2"><span class="visually-hidden">Photo 2</span></a></li>
+          </ul>
+        </div>
       </section>
 
       <section class="section-compact" id="autre-jeu" aria-labelledby="titre-autre-jeu">
         <h2 id="titre-autre-jeu">Un autre jeu ?</h2>
         <article class="game-card" id="carte-autre-jeu-archipel">
           <a class="game-card-link" id="lien-autre-jeu-archipel" href="fiche-archipel.html#fiche-archipel">
-            <img
-              class="card-cover"
-              id="img-autre-jeu-archipel"
-              src="Assets/Medias/item-4-archipel.webp"
-              alt="Plateau du jeu Archipel"
-            />
+            <img class="card-cover" id="img-autre-jeu-archipel" src="Assets/medias/item-4-archipel.webp"
+              alt="Plateau du jeu Archipel" />
             <span class="tag">Stratégie</span>
             <h3>Archipel</h3>
             <p class="card-meta">
@@ -224,22 +203,24 @@
       <ul class="footer-contact-list" id="footer-contacts">
         <li>
           <a id="lien-email" href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt=""
+              aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a id="lien-telephone" href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt=""
+              aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>
       </ul>
       <hr class="footer-sep" />
       <ul class="footer-links" id="footer-liens">
-        <li><a id="footer-lien-jeux" href="jeux.html#catalogue-jeux">Les jeux</a></li>
+        <li><a id="footer-lien-jeux" href="jeux.html">Les jeux</a></li>
         <li><a id="footer-lien-ludotheque" href="la-ludotheque.html">La ludothèque</a></li>
-        <li><a id="footer-lien-contact" href="contact.html#footer-contact">Contact</a></li>
+        <li><a id="footer-lien-contact" href="contact.html">Contact</a></li>
         <li><a id="footer-lien-mentions" href="mentions-legales.html">Mentions légales</a></li>
       </ul>
       <p class="footer-legal" id="mentions-legales">
@@ -247,57 +228,10 @@
       </p>
     </div>
   </footer>
-  
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Menu principal
-      const btn = document.querySelector(".menu-btn");
-      const nav = document.querySelector(".site-nav");
-      if (btn && nav) {
-        btn.addEventListener("click", () => {
-          const open = nav.hasAttribute("hidden");
-          nav.toggleAttribute("hidden", !open);
-          btn.setAttribute("aria-expanded", String(open));
-          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-        });
-      }
-      // Sous-menu « Les jeux »
-      document.querySelectorAll(".submenu-toggle").forEach((t) => {
-        const sub = document.getElementById(t.getAttribute("aria-controls"));
-        if (!sub) return;
-        t.addEventListener("click", () => {
-          const open = sub.hasAttribute("hidden");
-          sub.toggleAttribute("hidden", !open);
-          t.setAttribute("aria-expanded", String(open));
-        });
-      });
-    });
-  </script>
- <script>
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const track = carousel.querySelector(".carousel-track");
-    const slides = [...track.children];
-    const prev = carousel.querySelector(".carousel-prev");
-    const next = carousel.querySelector(".carousel-next");
-    const dots = [...carousel.querySelectorAll(".carousel-dots a")];
 
-    const current = () => Math.round(track.scrollLeft / track.clientWidth);
-    const goTo = (i) => track.scrollTo({ left: i * track.clientWidth });
-
-    const update = () => {
-      const i = current();
-      prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
-      dots.forEach((d, n) => d.toggleAttribute("aria-current", n === i));
-    };
-
-    prev.addEventListener("click", () => goTo(current() - 1));
-    next.addEventListener("click", () => goTo(current() + 1));
-    dots.forEach((d, n) => d.addEventListener("click", (e) => { e.preventDefault(); goTo(n); }));
-    track.addEventListener("scroll", () => requestAnimationFrame(update));
-    update();
-  });
-</script>
+  <script src="src/js/menu.js"></script>
   <script src="src/js/lightbox.js"></script>
-  </body>
+    <script src="src/js/carrousel.js"></script>
+</body>
+
 </html>

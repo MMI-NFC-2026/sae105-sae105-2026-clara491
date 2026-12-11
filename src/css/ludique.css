@@ -1217,3 +1217,10 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .lightbox-close { top: var(--sp-3); right: var(--sp-3); font-size: 1.2rem; }
 .lightbox-prev { left: var(--sp-2); top: 50%; transform: translateY(-50%); }
 .lightbox-next { right: var(--sp-2); top: 50%; transform: translateY(-50%); }
+
+/* Menu : apparition animée */
+.site-nav:not([hidden]) { animation: menu-in 0.25s ease-out; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-1rem); }
+  to   { opacity: 1; transform: none; }
+}

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Le Dé Rouge</title>
   <link rel="stylesheet" href="src/css/ludique.css" />
 </head>
+
 <body id="top-contact">
 
   <header class="site-header" id="site-header-contact">
@@ -16,44 +18,33 @@
       </a>
 
       <div class="menu-wrapper" id="menu-wrapper-contact">
-        <button
-          class="menu-btn"
-          id="menu-toggle-contact"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nav-principale-contact"
-          aria-label="Ouvrir le menu"
-        >
+        <button class="menu-btn" id="menu-toggle-contact" type="button" aria-expanded="false"
+          aria-controls="nav-principale-contact" aria-label="Ouvrir le menu">
           <img class="icon icon-menu" src="Assets/Icones/icône_menu.svg" alt="" aria-hidden="true" />
         </button>
 
         <nav class="site-nav" id="nav-principale-contact" aria-label="Navigation principale" hidden>
           <ul class="nav-list" id="liste-nav-contact">
-            <li><a id="nav-contact-accueil" href="index.html#top">Accueil</a></li>
-            
-            <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
-            <div class="nav-parent-row">
-              <a id="nav-archipel-jeux" href="jeux.html#catalogue-jeux">Les jeux</a>
-              <button
-                class="submenu-toggle"
-                id="submenu-jeux-toggle-archipel"
-                type="button"
-                aria-expanded="false"
-                aria-controls="sous-menu-jeux-archipel"
-                aria-label="Afficher les pages liées aux jeux"
-              >
-                ▾
-              </button>
-            </div>
+            <li><a id="nav-contact-accueil" href="index.html">Accueil</a></li>
 
-            <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
-              <li><a id="nav-archipel-sous-archipel" href="archipel.html#fiche-archipel">Archipel</a></li>
-              <li><a id="nav-archipel-sous-lanterne" href="lanterne.html#fiche-lanterne">Lanterne</a></li>
-              <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html#page-ludotheque">La ludothèque</a></li>
-            </ul>
-          </li>
-          <li><a id="nav-contact" href="contact.html" aria-current="page">Contact</a></li>
-            <li><a id="nav-contact-mentions" href="mentions-legales.html#page-mentions">Mentions légales</a></li>
+            <li class="nav-item-has-sub" id="nav-item-jeux-archipel">
+              <div class="nav-parent-row">
+                <a id="nav-archipel-jeux" href="jeux.html">Les jeux</a>
+                <button class="submenu-toggle" id="submenu-jeux-toggle-archipel" type="button" aria-expanded="false"
+                  aria-controls="sous-menu-jeux-archipel" aria-label="Afficher les pages liées aux jeux">
+                  ▾
+                </button>
+              </div>
+
+              <ul class="sub-nav-list" id="sous-menu-jeux-archipel" hidden>
+                <li><a id="nav-archipel-sous-archipel" href="archipel.html">Archipel</a></li>
+                <li><a id="nav-archipel-sous-lanterne" href="lanterne.html">Lanterne</a></li>
+                <li><a id="nav-archipel-sous-ludotheque" href="la-ludotheque.html">La ludothèque</a>
+                </li>
+              </ul>
+            </li>
+            <li><a id="nav-contact" href="contact.html" aria-current="page">Contact</a></li>
+            <li><a id="nav-contact-mentions" href="mentions-legales.html">Mentions légales</a></li>
           </ul>
         </nav>
       </div>
@@ -63,14 +54,15 @@
   <main id="page-contact">
     <div class="container">
       <nav class="breadcrumb" id="fil-ariane-contact" aria-label="Fil d'Ariane">
-        <a id="ariane-contact-accueil" href="index.html#top">Accueil</a>
+        <a id="ariane-contact-accueil" href="index.html">Accueil</a>
         <span aria-hidden="true">/</span>
         <span id="ariane-contact-courant" aria-current="page">Contact</span>
       </nav>
 
       <h1 id="titre-contact">Contact</h1>
       <p class="lead" id="intro-contact">
-        Une question sur un jeu, une table à réserver, une animation pour votre école ? Écrivez-nous : nous répondons sous 48 heures.
+        Une question sur un jeu, une table à réserver, une animation pour votre école ? Écrivez-nous : nous répondons
+        sous 48 heures.
       </p>
 
       <section class="filter-panel" id="formulaire-contact" aria-labelledby="titre-form-contact">
@@ -131,7 +123,7 @@
           </li>
           <li>
             <img class="icon icon-inline" src="Assets/Icones/icône_calendrier.svg" alt="" aria-hidden="true" />
-            <span>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h  · dimanche 14 h – 18 h</span>
+            <span>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h · dimanche 14 h – 18 h</span>
           </li>
           <li>
             <img class="icon icon-inline" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
@@ -144,7 +136,8 @@
         </ul>
 
         <div class="map-placeholder" id="plan-acces" role="region" aria-label="Plan d'accès">
-          <img class="map-image" src="Assets/medias/Plan.webp" alt="Plan d’accès à la ludothèque Le Dé Rouge" width="400" height="300" loading="lazy" />
+          <img class="map-image" src="Assets/medias/Plan.webp" alt="Plan d’accès à la ludothèque Le Dé Rouge"
+            width="400" height="300" loading="lazy" />
         </div>
       </section>
     </div>
@@ -164,13 +157,15 @@
       <ul class="footer-contact-list">
         <li>
           <a href="mailto:bonjour@lederouge.fr">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_courriel.svg" alt=""
+              aria-hidden="true" />
             <span>bonjour@lederouge.fr</span>
           </a>
         </li>
         <li>
           <a href="tel:+33353010033">
-            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt="" aria-hidden="true" />
+            <img class="icon icon-inline icon-invert" src="Assets/Icones/icône_telephone.svg" alt=""
+              aria-hidden="true" />
             <span>03 53 01 00 33</span>
           </a>
         </li>
@@ -185,30 +180,7 @@
       <p class="footer-legal" id="mentions-contact">© 2027 Le Dé Rouge — association loi 1901</p>
     </div>
   </footer>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Menu principal
-      const btn = document.querySelector(".menu-btn");
-      const nav = document.querySelector(".site-nav");
-      if (btn && nav) {
-        btn.addEventListener("click", () => {
-          const open = nav.hasAttribute("hidden");
-          nav.toggleAttribute("hidden", !open);
-          btn.setAttribute("aria-expanded", String(open));
-          btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-        });
-      }
-      // Sous-menu « Les jeux »
-      document.querySelectorAll(".submenu-toggle").forEach((t) => {
-        const sub = document.getElementById(t.getAttribute("aria-controls"));
-        if (!sub) return;
-        t.addEventListener("click", () => {
-          const open = sub.hasAttribute("hidden");
-          sub.toggleAttribute("hidden", !open);
-          t.setAttribute("aria-expanded", String(open));
-        });
-      });
-    });
-  </script>
+  <script src="src/js/menu.js"></script>
 </body>
+
 </html>
